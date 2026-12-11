@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MY APP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>MY APP</title>
+<style>
+:root{color-scheme:light;--bg:#f7f3ef;--paper:#fffdfa;--ink:#34312f;--muted:#938b84;--line:#eee7e1;--pink:#f3dfe2;--lav:#e9e5f2;--sage:#e4ebe2;--accent:#a77d83;--shadow:0 5px 20px #5c463510;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:#eee9e4;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:620px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:88px;box-shadow:0 0 35px #4433220c}.top{height:76px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:2px;font-size:20px}.tagline{font-size:11px;color:var(--muted);margin-top:2px}.topdate{font-size:12px;color:var(--muted)}main{padding:20px 17px 26px}.greeting{font-size:25px;font-weight:750;margin:3px 0 5px}.sub{font-size:13px;color:var(--muted);margin-bottom:20px}.mascot{display:flex;align-items:center;gap:14px;background:var(--lav);padding:14px 16px;border-radius:20px;margin:15px 0 22px;min-height:104px}.animal{font-size:53px;line-height:1;animation:bob 3s ease-in-out infinite}.mascot strong{font-size:14px}.mascot p{font-size:12px;color:#766e7d;margin:5px 0 0;line-height:1.6}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.section-title{font-size:14px;font-weight:750;margin:22px 2px 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tool{background:var(--paper);border:1px solid #f0eae4;border-radius:17px;padding:15px;text-align:left;min-height:105px;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}.tool:active{transform:scale(.975)}.tool .ico{font-size:24px;margin-bottom:10px}.tool b{display:block;font-size:14px}.tool small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h1{font-size:24px;margin:2px 0 5px}.desc{font-size:13px;color:var(--muted);margin-bottom:18px}.back{border:0;background:transparent;color:var(--muted);padding:3px 0 15px;font-size:13px}.field{display:block;width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fffdfa;color:var(--ink);margin:7px 0 13px;outline:none}.field:focus{border-color:#c7a7ac}textarea.field{min-height:110px;resize:vertical}label{font-size:12px;color:#756d67}.primary{border:0;background:#80666b;color:white;border-radius:12px;padding:12px 16px;font-weight:700;width:100%;margin-top:4px}.softbtn{border:1px solid var(--line);background:#f8f4f0;color:var(--ink);border-radius:11px;padding:10px 13px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.entry{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;overflow-wrap:anywhere}.entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.entry-title{font-size:14px;font-weight:700}.entry-date{font-size:11px;color:var(--muted);margin:4px 0}.entry-text{font-size:13px;white-space:pre-wrap;line-height:1.6}.delete{border:0;background:#f5efeb;color:#887d76;border-radius:9px;padding:6px 9px;font-size:11px}.empty{text-align:center;padding:22px;color:#a49b94;font-size:13px}.backline{display:flex;align-items:center;justify-content:space-between}.bigtime{text-align:center;font-size:42px;font-weight:750;letter-spacing:1px;padding:18px 0}.calc-screen{background:#f4efeb;border-radius:14px;text-align:right;padding:20px 14px;font-size:34px;min-height:82px;overflow-wrap:anywhere;margin-bottom:11px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-grid button{border:0;border-radius:13px;min-height:57px;background:#f2ece7;color:var(--ink);font-size:20px}.calc-grid .op{background:#e9e1dc}.calc-grid .eq{background:#80666b;color:white}.fortune-card{background:#f7edf0;border-radius:18px;padding:22px;text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.fortune-paper{background:#fffdfa;border:1px solid #eadde0;border-radius:12px;padding:18px 24px;min-width:180px;transform:rotate(-2deg);box-shadow:0 5px 14px #62434a10;transition:transform .45s ease,opacity .45s ease}.fortune-paper.reveal{transform:rotate(0) translateY(0);animation:paper .55s ease}@keyframes paper{0%{transform:translateY(14px) rotate(5deg);opacity:.2}100%{transform:translateY(0) rotate(0);opacity:1}}.fortune-rank{font-size:30px;font-weight:800;color:#98727a;margin:8px 0}.fortune-detail{font-size:12px;line-height:1.8;color:#756d67}.checkrow{display:flex;align-items:center;gap:10px}.checkrow input{width:18px;height:18px;accent-color:#98727a}.done{text-decoration:line-through;color:#aaa}.pill{font-size:11px;color:#887b74;background:#f4efeb;padding:5px 9px;border-radius:99px}.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;height:76px;padding:7px 8px max(7px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#fffdfa;border-top:1px solid var(--line)}.bottom button{border:0;background:transparent;color:#a39a93;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.bottom button span{font-size:21px}.bottom button.active{color:#80666b;font-weight:750}.notice{font-size:11px;color:var(--muted);line-height:1.6}.status{font-size:13px;text-align:center;color:var(--muted);padding:10px}
+@media(min-width:620px){.bottom{border-radius:0}}
+
+/* New book diary, full calendar, and Android-inspired clock screens */
+.mode-switch{display:flex;background:#f0eae5;padding:4px;border-radius:13px;gap:4px;margin:12px 0 16px}.mode-switch button{flex:1;border:0;border-radius:10px;padding:10px;background:transparent;color:#817770;font-size:12px}.mode-switch button.active{background:#fffdfa;color:#55474a;box-shadow:0 2px 7px #47372b12;font-weight:750}
+.book-sheet{position:relative;background:#fffdf5;border:1px solid #e9dfcb;border-radius:5px 17px 17px 5px;padding:20px 18px 20px 29px;margin:12px 0;box-shadow:4px 5px 0 #e8dfd3,0 8px 18px #5c463510;min-height:160px;background-image:linear-gradient(90deg,transparent 0 23px,#e9bfc0 23px 24px,transparent 24px),repeating-linear-gradient(to bottom,transparent 0 27px,#eee8dc 27px 28px)}.book-sheet:before{content:'';position:absolute;left:10px;top:0;bottom:0;width:5px;border-left:1px solid #e6d9c9;border-right:1px solid #f0e8dc}.book-date{font-size:11px;color:#9a8580;margin-bottom:12px}.book-text{font-family:Georgia,'Yu Mincho',serif;font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:2px}.book-page-no{text-align:right;color:#b2a69a;font-size:10px;margin-top:12px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 14px}.calendar-head strong{font-size:18px}.month-btn{border:1px solid var(--line);background:#fffdfa;border-radius:10px;padding:8px 13px;color:#665b56}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.weekday{font-size:10px;color:#9b918a;padding:7px 0}.day-cell{position:relative;border:0;background:transparent;border-radius:12px;min-height:43px;color:#514a46;font-size:12px}.day-cell.muted{color:#c8c0ba}.day-cell.today{background:#f4e9e9;font-weight:800}.day-cell.selected{background:#80666b;color:white;font-weight:800}.day-cell.has-event:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#b88d95;bottom:4px;left:calc(50% - 2px)}.day-cell.selected.has-event:after{background:white}.day-cell:disabled{opacity:.25}
+.clock-panel{background:#202124;color:#f4f4f4;border-radius:26px;padding:22px 18px 20px;box-shadow:0 12px 26px #20212420}.clock-label{text-align:center;color:#b9c0c7;font-size:12px;letter-spacing:1px}.clock-face{width:min(72vw,260px);height:min(72vw,260px);max-width:260px;max-height:260px;margin:17px auto 20px;border-radius:50%;border:7px solid #3c4043;box-shadow:inset 0 0 0 1px #555b60;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.clock-face:before{content:'';position:absolute;inset:8px;border:2px solid #39464a;border-radius:50%}.clock-time{font-size:43px;font-weight:350;letter-spacing:1px;font-variant-numeric:tabular-nums;z-index:1}.clock-sub{font-size:11px;color:#aeb8bd;margin-top:5px;z-index:1}.clock-actions{display:flex;justify-content:center;gap:12px}.clock-btn{min-width:92px;border:0;border-radius:999px;padding:13px 18px;background:#d6e8e8;color:#183638;font-weight:750}.clock-btn.secondary{background:#3c4043;color:#f1f3f4}.clock-presets{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:13px 0}.clock-presets button{border:1px solid #50565a;background:#303438;color:#e4e8eb;border-radius:999px;padding:7px 12px;font-size:11px}.clock-input{display:flex;align-items:center;justify-content:center;gap:8px;color:#c9d0d4;font-size:12px}.clock-input input{width:76px;text-align:center;background:#303438;border:1px solid #555b60;color:white;border-radius:10px;padding:9px}.lap-row{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #45494c;color:#e2e5e7;font-size:13px;font-variant-numeric:tabular-nums}.lap-row span:first-child{color:#aeb8bd}
+@media(min-width:620px){.clock-face{width:260px;height:260px}}
+
+/* Sharing + chat (same palette as the rest of the app) */
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#55474a;color:#fffdfa;padding:11px 16px;border-radius:12px;font-size:13px;z-index:50;max-width:88%;box-shadow:var(--shadow);text-align:center}
+.chat-item{display:flex;align-items:center;gap:12px}.entry[data-room]{cursor:pointer}.avatar{width:36px;height:36px;border-radius:50%;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#766e7d;flex:none}
+.chk-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 13px}.chk-list label{display:flex;align-items:center;gap:6px;background:#f4efeb;padding:7px 11px;border-radius:99px;font-size:12px}.chk-list input{accent-color:#98727a}
+.msgs{display:flex;flex-direction:column;gap:10px;height:52vh;min-height:260px;overflow-y:auto;padding:4px 2px;margin-bottom:12px}.msg{display:flex;flex-direction:column;max-width:80%}.msg.me{align-self:flex-end;align-items:flex-end}.msg.other{align-self:flex-start}.msg-name{font-size:10px;color:var(--muted);margin:0 4px 3px}.bubble-row{display:flex;align-items:flex-end;gap:6px}.msg.me .bubble-row{flex-direction:row-reverse}.bubble{padding:9px 13px;border-radius:17px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line)}.msg.me .bubble{background:var(--sage);border-color:#d6e0d3;border-bottom-right-radius:5px}.msg.other .bubble{border-bottom-left-radius:5px}.msg-time{font-size:9px;color:#b2a69a;white-space:nowrap}
+.chat-input{display:flex;gap:8px;align-items:flex-end}.chat-input textarea{flex:1;margin:0;min-height:46px;height:46px;max-height:120px;resize:none}.chat-input .primary{width:auto;margin:0;padding:13px 18px}
+</style></head>
+<body><div class="app"><header class="top"><div><div class="brand">MY APP</div><div class="tagline">毎日を、ちょっと便利に。</div></div><div class="topdate" id="today"></div></header><main id="content"></main><nav class="bottom"><button data-tab="home" class="active"><span>⌂</span>ホーム</button><button data-tab="calendar"><span>▦</span>予定</button><button data-tab="memo"><span>▤</span>メモ</button><button data-tab="settings"><span>⚙</span>設定</button></nav></div>
+<script src="./trystero.bundle.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), content=$('#content');
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv-SE');
+$('#today').textContent=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
+let page='home', timerId=null,timerLeft=0,watchId=null,watchStart=0,watchElapsed=0,watchLaps=[],calc='',diaryMode='write',calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedDate=today();
+/* ---- sharing state ---- */
+let shareState='connecting',db=null,user=null,uid=null,names={},calMode='mine',shopMode='mine',sharedEvents=[],sharedShop=[],groups=[],members=[],chat={room:null,unsub:null,msgs:[]},registered=false,nicks={},codes={},friendIds=new Set(),account=loadAccount(),membersLoaded=false,roles={},owners=new Set(),rolesLoaded=false,iAmOwner=false,lastRole='',syncFailed=false,canDb=true;
+const safeId=s=>String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'');
+const dmId=(a,b)=>'d_'+[safeId(a),safeId(b)].sort().join('_');
+const nameOf=id=>id===uid?'自分':(nicks[id]||names[id]||'…');
+/* ---- personal account + code ---- */
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(taken){for(let t=0;t<50;t++){let s='';for(let i=0;i<8;i++){let r;try{let a=new Uint8Array(1);crypto.getRandomValues(a);r=a[0]}catch{r=Math.floor(Math.random()*256)}s+=ALPHA[r%ALPHA.length]}if(!taken||!taken[s])return s}return ''}
+const fmtCode=c=>c?c.slice(0,4)+'-'+c.slice(4):'';
+const normCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function loadAccount(){try{let a=JSON.parse(localStorage.getItem('myAccount'));return a&&a.nick&&a.code?a:null}catch{return null}}
+function saveAccount(){try{localStorage.setItem('myAccount',JSON.stringify(account))}catch{}}
+const friendList=()=>[...friendIds].filter(m=>nicks[m]&&m!==uid);
+function syncAccount(){if(!db||!account||!membersLoaded)return;if(codes[account.code]&&codes[account.code]!==uid){let c=genCode(codes);if(!c)return;account.code=c;saveAccount()}if(nicks[uid]!==account.nick||codes[account.code]!==uid){nicks[uid]=account.nick;codes[account.code]=uid;Promise.resolve().then(()=>db.doc('members/'+safeId(uid)).set({uid,nick:account.nick,code:account.code,ts:Date.now()})).then(()=>{if(syncFailed){syncFailed=false;refreshShared()}}).catch(()=>{syncFailed=true;refreshShared();notify('共有に登録できませんでした。編集できる権限が必要かもしれません。')})}}
+function regStatusHTML(){if(!account)return'';if(shareState!=='ready')return'共有につながると、友だちから探せるようになります。';if(!canDb||syncFailed)return'<b style="color:#a0605f">共有に登録できていません。</b>編集できる権限（コントリビューター）で招待してもらわないと、友だちから探せません。';if(codes[account.code]===uid)return'共有に登録済みです。友だちから探せます。';return'共有に登録しています…'}
+async function lookupCode(c){if(codes[c])return codes[c];try{let s=await db.collection('members').get();s.docs.forEach(x=>{let d=x.data();if(d&&d.uid&&d.nick){nicks[d.uid]=d.nick;if(d.code)codes[d.code]=d.uid}})}catch{}return codes[c]||''}
+async function makeFriend(id){let p=[safeId(uid),safeId(id)].sort();try{await db.doc('friends/f_'+p.join('_')).set({a:uid,b:id,ts:Date.now()});friendIds.add(id);notify(nameOf(id)+'と友だちになったよ。');refreshShared();return true}catch{notify('友だち追加を保存できませんでした。編集できる権限が必要かもしれません。');return false}}
+function processPending(){let a=read('pendingFriends');if(!a.length||!db||!account)return;let left=[],found=[];a.forEach(c=>{let id=codes[c];if(id&&id!==uid){if(!friendIds.has(id))found.push(id)}else if(!id)left.push(c)});write('pendingFriends',left);found.forEach(id=>makeFriend(id))}
+async function addFriend(raw){let c=normCode(raw);if(c.length!==8){notify('友だちのコード（8文字）を入れてね。');return false}if(!db||shareState!=='ready'){notify('まだ共有につながっていません。セットアップと通信を確認してね。');return false}if(!account){notify('先にアカウントを作ってね。');return false}if(!membersLoaded){notify('読み込み中です。少し待ってね。');return false}let id=await lookupCode(c);if(!id){let a=read('pendingFriends');if(!a.includes(c)&&a.length<10){a.push(c);write('pendingFriends',a)}notify('まだ見つかりません。相手がアプリを開くと自動で友だちになるよ。コードも確認してね。');return false}if(id===uid){notify('それはあなたのコードだよ。');return false}if(friendIds.has(id)){notify('もう友だちだよ。');return false}return makeFriend(id)}
+function nickFormHTML(){return `<div class="panel"><b>はじめに：アカウントを作ろう</b><p class="notice">ニックネームを決めると、あなた専用のコードができます。共有につながっていなくても作れます。</p><label>ニックネーム</label><input class="field" id="nickInput" maxlength="20" placeholder="例：はなこ"><button class="primary" data-action="save-nick">アカウントを作る</button></div>`}
+function notify(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+async function shareWrite(fn){try{await fn()}catch(e){notify(e&&(e.code==='invalid_argument'||e.code==='permission-denied')?'書き込む権限がありません。管理者に権限を変えてもらってね。':'保存できませんでした。もう一度試してね。')}}
+const animals=[['🐱','ねこ'],['🐶','いぬ'],['🐰','うさぎ'],['🐼','パンダ'],['🐧','ペンギン'],['🦊','きつね'],['🐹','ハムスター'],['🐻','くま'],['🐸','かえる'],['🦦','カワウソ']];
+let mascot=animals[Math.floor(Math.random()*animals.length)];
+function nav(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===page||((page==='schedule')&&b.dataset.tab==='calendar')))}
+function go(p){if(p!=='chat')closeRoom();page=p;render();nav()}
+function back(){go('home')}
+function header(t,d=''){return `<button class="back" data-action="back">← ホームに戻る</button><h1>${t}</h1><div class="desc">${d}</div>`}
+const tools=[['fortune','🍀','おみくじ','今日の運勢を占う'],['todo','✓','ToDoリスト','やることを整理'],['shopping','🛍️','買い物リスト','買うものをチェック'],['diary','📖','日記','今日の出来事を記録'],['memo','📝','メモ','大切なことを保存'],['calendar','📅','カレンダー','予定を管理'],['chat','💬','チャット','グループ・個人でおしゃべり'],['timer','⏱️','タイマー','時間を計る'],['stopwatch','◷','ストップウォッチ','時間を計測'],['alarm','⏰','アラーム','時刻をお知らせ'],['weather','☁️','天気','現在地の今日・明日の予報'],['calculator','🧮','電卓','すばやく計算']];
+function home(){content.innerHTML=`<div class="greeting">こんにちは。</div><div class="sub">今日も自分のペースでいこう。</div><div class="mascot"><div class="animal" id="mascot">${mascot[0]}</div><div><strong>${mascot[1]}が遊びにきたよ</strong><p>タップすると、今日の仲間が変わるよ。</p><button class="softbtn" data-action="new-animal">動物を変える</button></div></div><div class="section-title">お気に入りの機能</div><div class="grid">${tools.map(t=>`<button class="tool" data-open="${t[0]}"><div class="ico">${t[1]}</div><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>`}
+function listEntries(key,empty,renderOne){let a=read(key);return a.length?a.slice().reverse().map((x,i)=>renderOne(x,a.length-1-i)).join(''):`<div class="empty">${empty}</div>`}
+function connectFormHTML(){return `<input class="field" id="connInput" placeholder="招待コード" autocomplete="off" autocapitalize="off"><button class="primary" data-action="connect-invite">つなぐ</button><button class="softbtn" style="width:100%;margin-top:10px" data-action="go-setup">最初に設定する人はこちら</button>`}
+function offNotice(){let m=shareState==='connecting'?'共有につなげています…':shareState==='setup'?'共有はまだつながっていません。招待コードを入れてね。':'共有につなげませんでした。ネットワークを確認するか、招待コードを入れ直してね。';return `<div class="panel"><div class="status">${m}</div>${shareState==='connecting'?'':connectFormHTML()}</div>`}
+function modeSwitch(cur,a,b,l1,l2){return `<div class="mode-switch"><button class="${cur==='mine'?'active':''}" data-action="${a}">${l1}</button><button class="${cur==='shared'?'active':''}" data-action="${b}">${l2}</button></div>`}
+function diary(){
+ let entries=read('myDiaries'),pages=entries.slice().reverse();
+ let switcher=`<div class="mode-switch"><button class="${diaryMode==='write'?'active':''}" data-action="diary-write">いつもの日記</button><button class="${diaryMode==='book'?'active':''}" data-action="diary-book">本のページモード</button></div>`;
+ let form=diaryMode==='write'?`<div class="panel"><label>日付</label><input class="field" id="diaryDate" type="date" value="${today()}"><label>日記</label><textarea class="field" id="diaryText" placeholder="今日はどんな一日だった？"></textarea><button class="primary" data-action="save-diary">保存する</button></div>`:`<div class="book-sheet"><div class="book-date">MY DAILY JOURNAL ・ ${today()}</div><label>今日のタイトル</label><input class="field" id="diaryTitle" placeholder="例：楽しかった一日"><label>今日のページ</label><textarea class="field" id="diaryText" placeholder="今日あったこと、感じたことを書いてみよう。"></textarea><button class="primary" data-action="save-diary-book">このページを本に追加</button></div>`;
+ let history=pages.length?pages.map((x,i)=>`<div class="${diaryMode==='book'?'book-sheet':'entry'}"><div class="entry-head"><span class="book-date">${esc(x.date)}</span><button class="delete" data-del="diary" data-i="${entries.length-1-i}">削除</button></div>${x.title?`<b class="entry-title">${esc(x.title)}</b>`:''}<div class="${diaryMode==='book'?'book-text':'entry-text'}">${esc(x.text)}</div>${diaryMode==='book'?`<div class="book-page-no">PAGE ${pages.length-i}</div>`:''}</div>`).join(''):'<div class="empty">まだ日記はありません。最初の1ページを書いてみよう。</div>';
+ content.innerHTML=header('日記','書き方を選んで、思い出を残そう。')+switcher+form+`<div class="section-title">${diaryMode==='book'?'わたしの日記帳':'これまでの日記'}</div>`+history;
+}
+function memo(){content.innerHTML=header('メモ','思いついたことをさっと保存。')+`<div class="panel"><label>タイトル</label><input class="field" id="memoTitle" placeholder="タイトル（省略可）"><label>内容</label><textarea class="field" id="memoText" placeholder="メモを書く"></textarea><button class="primary" data-action="save-memo">保存する</button></div><div class="section-title">保存したメモ</div>${listEntries('myMemos','まだメモはありません。',(x,i)=>`<div class="entry"><div class="entry-head"><b class="entry-title">${esc(x.title||'無題')}</b><button class="delete" data-del="memo" data-i="${i}">削除</button></div><div class="entry-text">${esc(x.text)}</div></div>`)}`}
+/* ---- calendar (mine / shared) ---- */
+function calDynHTML(){let shared=calMode==='shared',y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),startDay=first.getDay(),days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate(),events=shared?sharedEvents:read('myEvents');let cells='';for(let i=0;i<42;i++){let n=i-startDay+1,dt,muted=false;if(n<1){dt=new Date(y,m-1,prevDays+n);muted=true}else if(n>days){dt=new Date(y,m+1,n-days);muted=true}else dt=new Date(y,m,n);let key=dt.toLocaleDateString('sv-SE'),has=events.some(e=>e.date===key);cells+=`<button class="day-cell ${muted?'muted':''} ${key===today()?'today':''} ${key===selectedDate?'selected':''} ${has?'has-event':''}" data-date="${key}">${dt.getDate()}</button>`}let chosen=events.filter(e=>e.date===selectedDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));return `<div class="panel"><div class="calendar-head"><button class="month-btn" data-action="month-prev">‹</button><strong>${y}年 ${m+1}月</strong><button class="month-btn" data-action="month-next">›</button></div><div class="calendar-grid">${['日','月','火','水','木','金','土'].map(x=>`<div class="weekday">${x}</div>`).join('')}${cells}</div><div class="row" style="margin-top:12px"><button class="softbtn" data-action="calendar-today">今日に戻る</button><span class="pill">● 予定あり</span></div></div><div class="section-title">${selectedDate} の予定</div>${chosen.length?chosen.map(x=>`<div class="entry"><div class="entry-head"><b class="entry-title">${esc(x.title)}</b><button class="delete" data-del="${shared?'sevent':'event'}" data-id="${esc(x.id)}">削除</button></div><div class="entry-date">${esc(x.time||'時間指定なし')}${shared&&x.by?' ・ '+esc(nameOf(x.by))+'が追加':''}</div></div>`).join(''):`<div class="empty">この日の予定はまだありません。</div>`}`}
+function calendar(){let ok=calMode==='mine'||shareState==='ready';content.innerHTML=header('カレンダー',calMode==='shared'?'みんなで見られる予定。変更はすぐ反映されるよ。':'月ごとの予定を見やすく管理。')+modeSwitch(calMode,'cal-mine','cal-shared','じぶんの予定','みんなの共有予定')+(ok?`<div id="calDyn">${calDynHTML()}</div>${calMode==='shared'&&!canWriteShared()?viewerNotice():''}<div class="panel"${calMode==='shared'&&!canWriteShared()?' hidden':''}><b>この日に予定を追加</b><input class="field" id="eventDate" type="date" value="${selectedDate}"><label>予定名</label><input class="field" id="eventTitle" placeholder="例：友達と遊ぶ・宿題"><label>時間</label><input class="field" id="eventTime" type="time"><button class="primary" data-action="save-event">予定を追加</button></div>`:offNotice())}
+function todo(){content.innerHTML=header('ToDoリスト','やることを一つずつ片づけよう。')+`<div class="panel"><input class="field" id="todoInput" placeholder="やることを入力"><button class="primary" data-action="add-todo">追加する</button></div><div class="section-title">やること</div>${listEntries('myTodos','やることはありません。',(x,i)=>`<div class="entry"><div class="entry-head"><label class="checkrow"><input type="checkbox" data-check="todo" data-i="${i}" ${x.done?'checked':''}><span class="${x.done?'done':''}">${esc(x.text)}</span></label><button class="delete" data-del="todo" data-i="${i}">削除</button></div></div>`)}`}
+/* ---- shopping (mine / shared) ---- */
+function shopDynHTML(){if(shopMode==='shared'){let a=sharedShop.slice().sort((x,y)=>(y.ts||0)-(x.ts||0));return a.length?a.map(x=>`<div class="entry"><div class="entry-head"><label class="checkrow"><input type="checkbox" data-check="sshop" data-id="${esc(x.id)}" ${x.done?'checked':''}><span class="${x.done?'done':''}">${esc(x.text)}</span></label><button class="delete" data-del="sshop" data-id="${esc(x.id)}">削除</button></div>${x.by?`<div class="entry-date">${esc(nameOf(x.by))}が追加</div>`:''}</div>`).join(''):'<div class="empty">共有の買い物リストは空です。</div>'}return listEntries('myShopping','買い物リストは空です。',(x,i)=>`<div class="entry"><div class="entry-head"><label class="checkrow"><input type="checkbox" data-check="shop" data-i="${i}" ${x.done?'checked':''}><span class="${x.done?'done':''}">${esc(x.text)}</span></label><button class="delete" data-del="shop" data-i="${i}">削除</button></div></div>`)}
+function shopping(){let ok=shopMode==='mine'||shareState==='ready';content.innerHTML=header('買い物リスト',shopMode==='shared'?'みんなで使うリスト。誰かがチェックするとすぐ反映されるよ。':'買うものを忘れずチェック。')+modeSwitch(shopMode,'shop-mine','shop-shared','じぶん用','みんなで共有')+(ok?`${shopMode==='shared'&&!canWriteShared()?viewerNotice():''}<div class="panel"${shopMode==='shared'&&!canWriteShared()?' hidden':''}><input class="field" id="shopInput" placeholder="買うものを入力"><button class="primary" data-action="add-shop">追加する</button></div><div class="section-title">買うもの</div><div id="shopDyn">${shopDynHTML()}</div>`:offNotice())}
+function fortune(){content.innerHTML=header('おみくじ','今日の運勢を、気軽に引いてみよう。')+`<div class="fortune-card"><div class="fortune-paper" id="fortunePaper"><div style="font-size:12px;color:#9a8588">今日の運勢</div><div class="fortune-rank">？</div><div class="fortune-detail">ボタンを押して引いてね。</div></div></div><button class="primary" style="margin-top:14px" data-action="draw">おみくじを引く</button><p class="notice" style="text-align:center">占いはゲームとして楽しんでね。</p>`}
+function timer(){content.innerHTML=header('タイマー','Androidの時計アプリ風の、すっきりしたデザイン。')+`<div class="clock-panel"><div class="clock-label">TIMER</div><div class="clock-face"><div class="clock-time" id="timerDisplay">${fmt(timerLeft)}</div><div class="clock-sub">${timerId?'カウントダウン中':'時間を設定してください'}</div></div><div class="clock-input"><span>分</span><input id="timerMinutes" type="number" min="1" max="999" value="${timerLeft?Math.ceil(timerLeft/60):5}"></div><div class="clock-presets"><button data-min="1">1分</button><button data-min="3">3分</button><button data-min="5">5分</button><button data-min="10">10分</button><button data-min="25">25分</button></div><div class="clock-actions"><button class="clock-btn" data-action="timer-start">${timerId?'再スタート':'スタート'}</button><button class="clock-btn secondary" data-action="timer-stop">一時停止</button><button class="clock-btn secondary" data-action="timer-reset">リセット</button></div></div><p class="notice" style="margin-top:12px">アプリを開いている間に動作するタイマーだよ。ブラウザを閉じると正確に動かない場合があります。</p>`}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function stopwatch(){content.innerHTML=header('ストップウォッチ','時間を正確に計測。ラップも記録できるよ。')+`<div class="clock-panel"><div class="clock-label">STOPWATCH</div><div class="clock-face"><div class="clock-time" id="watchDisplay">${fmtMs(watchElapsed)}</div><div class="clock-sub">${watchId?'計測中':'待機中'}</div></div><div class="clock-actions"><button class="clock-btn" data-action="watch-start">${watchId?'計測中':'スタート'}</button><button class="clock-btn secondary" data-action="watch-stop">停止</button><button class="clock-btn secondary" data-action="watch-reset">リセット</button></div><button class="clock-btn secondary" style="display:block;margin:14px auto 0" data-action="watch-lap">ラップを記録</button></div><div class="section-title">ラップタイム</div><div class="panel" id="laps">${watchLaps.length?watchLaps.map((x,i)=>`<div class="lap-row"><span>ラップ ${i+1}</span><b>${fmtMs(x)}</b></div>`).reverse().join(''):`<div class="empty">計測を始めると、ここに記録されるよ。</div>`}</div>`}
+function fmtMs(ms){let cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}
+function alarm(){content.innerHTML=header('アラーム','設定時刻をページを開いている間チェック。')+`<div class="panel"><label>時刻</label><input class="field" id="alarmTime" type="time"><button class="primary" data-action="save-alarm">追加する</button></div><div class="section-title">設定中のアラーム</div>${listEntries('myAlarms','アラームはありません。',(x,i)=>`<div class="entry"><div class="entry-head"><b>⏰ ${esc(x.time)}</b><button class="delete" data-del="alarm" data-i="${i}">削除</button></div></div>`)}<p class="notice">ブラウザを閉じている間や端末がスリープ中は鳴らない場合があります。</p>`}
+async function weather(){content.innerHTML=header('天気','現在地周辺の今日・明日の天気。')+`<div class="panel"><div id="weatherResult" class="status">位置情報を確認しています…</div><button class="primary" data-action="weather-refresh">現在地で更新する</button></div><p class="notice">位置情報はブラウザの許可後に取得し、天気予報の検索にだけ使います。位置情報を保存したり、誰かに公開したりはしません。天気を調べるため、丸めた位置情報がOpen-Meteoに送信されます。</p><p class="notice">位置情報を使うには、HTTPS接続とブラウザの許可が必要です。</p>`;await loadWeather()}
+function getWeatherPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(new Error('このブラウザでは位置情報を利用できません。'));return}navigator.geolocation.getCurrentPosition(pos=>resolve(pos.coords),err=>{let msg=err.code===1?'位置情報が許可されていません。ブラウザのサイト設定で位置情報を許可して、もう一度試してね。':err.code===2?'現在地を取得できませんでした。位置情報サービスを確認してね。':'位置情報の取得がタイムアウトしました。もう一度試してね。';reject(new Error(msg))},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})})}
+function weatherLabel(code){const names={0:'快晴',1:'晴れ',2:'晴れ時々くもり',3:'くもり',45:'霧',48:'霧',51:'小雨',53:'小雨',55:'雨',56:'凍る霧雨',57:'凍る霧雨',61:'雨',63:'雨',65:'強い雨',66:'凍る雨',67:'凍る雨',71:'雪',73:'雪',75:'大雪',77:'あられ',80:'にわか雨',81:'雨',82:'強い雨',85:'にわか雪',86:'大雪',95:'雷雨',96:'雷雨',99:'強い雷雨'};return names[code]||'天気情報'}
+async function loadWeather(){let el=$('#weatherResult');if(!el)return;el.innerHTML='位置情報を取得しています…';try{let coords=await getWeatherPosition();if(!$('#weatherResult'))return;el=$('#weatherResult');el.textContent='現在地周辺の予報を読み込んでいます…';// 位置を小数第2位に丸め、必要以上に細かな位置を送らない
+let lat=coords.latitude.toFixed(2),lon=coords.longitude.toFixed(2);let url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=2&timezone=auto`;let r=await fetch(url);if(!r.ok)throw new Error('天気データを取得できませんでした。');let d=await r.json(),c=d.current,days=d.daily;if(!$('#weatherResult'))return;let todayCard=days.time.map((date,i)=>({date,code:days.weather_code[i],max:days.temperature_2m_max[i],min:days.temperature_2m_min[i],rain:days.precipitation_probability_max?.[i]}));let cards=todayCard.map((x,i)=>{let dt=new Date(x.date+'T00:00:00');let label=i===0?'今日':'明日';let dateLabel=dt.toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});return `<div style="flex:1;min-width:0;background:#f8f4f0;border-radius:14px;padding:13px 10px;text-align:center"><div style="font-size:12px;color:#8f817a">${label}・${dateLabel}</div><div style="font-size:25px;margin:9px 0">${weatherIcon(x.code)}</div><b style="font-size:13px">${weatherLabel(x.code)}</b><div style="font-size:13px;margin-top:9px"><span style="color:#c17c76">${Math.round(x.max)}°</span> / <span style="color:#71869b">${Math.round(x.min)}°</span></div><div style="font-size:11px;color:#8f817a;margin-top:6px">☂ 降水 ${x.rain==null?'—':Math.round(x.rain)+'%'}</div></div>`}).join('');el.innerHTML=`<div style="font-size:12px;color:#938b84;text-align:center">現在地周辺の天気</div><div class="bigtime" style="padding:8px">${Math.round(c.temperature_2m)}℃</div><div style="text-align:center;font-weight:700">${weatherIcon(c.weather_code)} ${weatherLabel(c.weather_code)}</div><div class="status">湿度 ${Math.round(c.relative_humidity_2m)}%</div><div style="display:flex;gap:9px;margin-top:14px">${cards}</div><div class="notice" style="margin-top:12px;text-align:center">気温は最高 / 最低。予報は更新されることがあります。</div>`}catch(err){let current=$('#weatherResult');if(current)current.innerHTML=`<div style="color:#80666b;line-height:1.7">${esc(err.message||'天気を取得できませんでした。')}</div><div class="notice" style="margin-top:8px">位置情報の許可が必要な場合は、アドレスバー左側のサイト設定から許可してね。</div>`}}
+function weatherIcon(code){if([0,1].includes(code))return '☀️';if([2,3,45,48].includes(code))return '☁️';if([71,73,75,77,85,86].includes(code))return '❄️';if([95,96,99].includes(code))return '⛈️';if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))return '🌧️';return '🌤️'}
+function calculator(){content.innerHTML=header('電卓','シンプルな計算機。')+`<div class="panel"><div class="calc-screen" id="calcScreen">0</div><div class="calc-grid">${[['AC','clear'],['⌫','back'],['%','percent'],['÷','/'],['7','7'],['8','8'],['9','9'],['×','*'],['4','4'],['5','5'],['6','6'],['−','-'],['1','1'],['2','2'],['3','3'],['＋','+'],['00','00'],['0','0'],['.','.'],['＝','=']].map(([label,v])=>`<button class="${['/','*','-','+','clear','back','percent'].includes(v)?'op':''} ${v==='='?'eq':''}" data-calc="${v}">${label}</button>`).join('')}</div></div>`}
+function settings(){content.innerHTML=header('設定','アプリについて。')+`<div class="panel"><b>MY APP</b><p class="notice">シンプルで使いやすい、毎日のための便利アプリ。</p></div><div class="panel"><b>データについて</b><p class="notice">日記・メモなどはこのブラウザ内に保存されます。共有予定・買い物リスト・チャットは参加者同士で直接同期され、誰かがルームにいる間に共有されます。全員がルームを閉じると共有データは保持されないことがあるため、クラウド保管庫としては使わないでください。</p></div>${shareState!=='ready'&&shareState!=='connecting'?`<div class="panel"><b>招待コードでつなぐ</b><p class="notice">もらった招待コードを入れて「つなぐ」を押してね。</p>${connectFormHTML()}</div>`:''}<div class="panel"><b>友だちを招待</b><p class="notice">友だちには招待コードを送ってね。アプリの「招待コードでつなぐ」に入れるだけで、同じ共有につながります。下のリンクを開いても同じです。</p>${fbCfg?`<label>招待コード</label><input class="field" id="inviteCode" readonly value="${esc(inviteCode())}"><button class="primary" data-action="copy-invite">招待コードをコピー</button>`:''}${inviteLink()?`<input class="field" id="fixedLink" readonly value="${esc(inviteLink())}"><button class="primary" data-action="copy-link">招待リンクをコピー</button>`:'<p class="notice">このファイルをインターネットに公開してから開くと、招待リンクが出ます。</p>'}<p class="notice">${shareState==='ready'?'共有につながっています。':shareState==='connecting'?'共有につなげています…':shareState==='setup'?'まだセットアップができていません。':'共有につながっていません。'}</p><div class="section-title">友だち</div><div class="chk-list" id="memberPills"></div><button class="softbtn" style="width:100%" data-action="go-chat">チャットを開く</button><p class="notice" style="margin-top:10px">ルームコードを知っている人は共有に参加できます。招待コードは信頼できる人だけに送ってください。</p></div><div class="panel"><b>アカウント</b><p class="notice">${account?'ニックネームは予定・買い物リスト・チャットで友だちに表示されます。':'ニックネームを決めると、あなた専用のコードができます。共有につながっていなくても作れます。'}</p><input class="field" id="nickInput" maxlength="20" placeholder="ニックネーム" value="${esc(account?account.nick:'')}"><button class="primary" data-action="save-nick">${account?'名前を変更する':'アカウントを作る'}</button></div>${account?`<div class="panel"><b>あなたのコード</b><p class="notice">一人ひとり違うコードです。友だちに教えると、友だち追加してもらえます。</p><p class="notice regStatus">${regStatusHTML()}</p><input class="field" id="myCode" readonly value="${fmtCode(account.code)}"><button class="primary" data-action="copy-mycode">コードをコピー</button></div>`:''}<div class="panel"><b>メンバーと権限</b><p class="notice">管理者：権限を変えられる／参加者：自由に書き込める／閲覧者：見るだけ。ルームを作った人が管理者です。</p><div id="roleList"></div></div><div class="panel"><b>友だちコードで友だち追加</b><p class="notice">友だちのコードを入れて「つなぐ」を押すと、そのまま友だち追加できます。</p><input class="field" id="codeInput" placeholder="友だちのコード（8文字）" autocomplete="off" autocapitalize="characters"><button class="primary" data-action="connect-code">つなぐ</button></div>${homeAddHTML()}<div class="panel"><b>動作確認</b><p class="notice">画面表示・メニュー切り替え・保存機能はこのアプリ内で確認できます。天気はインターネット接続が必要です。</p><button class="softbtn" data-action="self-test">簡単な動作テスト</button><div id="testResult" class="notice" style="margin-top:10px"></div></div>`;settingsMembers();settingsRoles()}
+/* ---- setup page ---- */
+const RULES_TEXT=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() { return signedIn() && exists(/databases/$(database)/documents/meta/owner) && get(/databases/$(database)/documents/meta/owner).data.uid == request.auth.uid; }
+    function myRole() { return exists(/databases/$(database)/documents/roles/$(request.auth.uid)) ? get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role : 'member'; }
+    function isAdmin() { return isOwner() || myRole() == 'admin'; }
+    function canWrite() { return signedIn() && myRole() != 'viewer'; }
+    function inRoom(room) { return room.matches('d_.*' + request.auth.uid + '.*') || (room.matches('g_.*') && request.auth.uid in get(/databases/$(database)/documents/groups/$(room[2:])).data.members); }
+
+    match /meta/{id} { allow read: if signedIn(); allow create: if signedIn() && id == 'owner' && request.resource.data.uid == request.auth.uid; }
+    match /members/{id} { allow read: if signedIn(); allow write: if signedIn() && id == request.auth.uid && request.resource.data.uid == request.auth.uid; }
+    match /friends/{id} { allow read: if signedIn(); allow write: if signedIn() && (request.resource.data.a == request.auth.uid || request.resource.data.b == request.auth.uid); }
+    match /roles/{id} {
+      allow read: if signedIn();
+      allow write: if isOwner() || (isAdmin() && (resource == null || resource.data.get('owner', false) != true) && request.resource.data.get('owner', false) != true);
+    }
+    match /sharedEvents/{id} { allow read: if signedIn(); allow write: if canWrite(); }
+    match /sharedShop/{id} { allow read: if signedIn(); allow write: if canWrite(); }
+    match /groups/{id} { allow read: if signedIn(); allow write: if canWrite(); }
+    match /chats/{room}/msgs/{m} {
+      allow read: if signedIn() && inRoom(room);
+      allow create: if canWrite() && inRoom(room) && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}`;
+function setupPage(){content.innerHTML=`<button class="back" data-action="back">← ホームに戻る</button><h1>リアルタイム共有を始める</h1><div class="desc">アカウントやデータベースは不要です。招待コードだけでつながります。</div>
+<div class="panel"><b>1. 共有ルームを作る</b><p class="notice">あなたが「ルームを作る」を押すと、専用の招待コードができます。</p><button class="primary" data-action="create-room">ルームを作る</button></div>
+<div class="panel"><b>招待コードでも参加できます</b><p class="notice">友だちから受け取った招待コードを入れて「参加する」を押してください。</p><input class="field" id="cfgInput" placeholder="例：MY-1234ABCD" autocomplete="off" autocapitalize="characters"><button class="primary" data-action="save-cfg">参加する</button></div>
+<p class="notice">共有はブラウザ同士でリアルタイムに行われます。ルームを閉じても予定や買い物リストは、招待リンクを開いた参加者のブラウザに同期されます。</p>`}
+/* ---- chat ---- */
+const initial=s=>[...String(s||'?')][0]||'?';
+function gmChipsHTML(keep=new Set()){let ms=friendList();return ms.length?ms.map(m=>`<label><input type="checkbox" data-gm="${esc(m)}" ${keep.has(m)?'checked':''}>${esc(nameOf(m))}</label>`).join(''):'<span class="notice">まだ友だちがいないよ。コードで友だち追加してね。</span>'}
+function chatListHTML(){let gs=groups.filter(g=>(g.members||[]).includes(uid)).sort((a,b)=>(b.ts||0)-(a.ts||0)),ms=friendList();return `<div class="section-title">グループ</div>`+(gs.length?gs.map(g=>`<div class="entry" data-room="g" data-rid="${esc(g.id)}"><div class="chat-item"><div class="avatar">👥</div><div><div class="entry-title">${esc(g.name)}</div><div class="entry-date">${(g.members||[]).length}人</div></div></div></div>`).join(''):'<div class="empty">グループはまだありません。</div>')+`<div class="section-title">個人チャット</div>`+(ms.length?ms.map(m=>`<div class="entry" data-room="d" data-rid="${esc(m)}"><div class="chat-item"><div class="avatar">${esc(initial(nameOf(m)))}</div><div class="entry-title">${esc(nameOf(m))}</div></div></div>`).join(''):'<div class="empty">友だちを追加すると、ここから個人チャットできます。</div>')}
+function chatPage(){if(!account){content.innerHTML=header('チャット','はじめに、アカウントを作ろう。')+nickFormHTML();return}if(shareState!=='ready'){content.innerHTML=header('チャット','グループや個人で、リアルタイムにおしゃべり。')+offNotice();return}
+ if(!membersLoaded){content.innerHTML=header('チャット','グループや個人で、リアルタイムにおしゃべり。')+`<div class="panel"><div class="status">読み込み中…</div></div>`;return}
+ if(chat.room){chatRoom();return}
+ content.innerHTML=header('チャット','グループや個人で、リアルタイムにおしゃべり。')+`<div class="panel"><b>友だちを追加</b><p class="notice">あなたのコード：<b>${fmtCode(account.code)}</b></p><p class="notice regStatus">${regStatusHTML()}</p><input class="field" id="friendInput" placeholder="友だちのコード（8文字）" autocomplete="off" autocapitalize="characters" maxlength="9"><button class="primary" data-action="add-friend">友だち追加</button></div><div class="panel"${canWriteShared()?'':' hidden'}><b>新しいグループ</b><input class="field" id="groupName" placeholder="グループ名" maxlength="40"><label>メンバー</label><div class="chk-list" id="gmChips">${gmChipsHTML()}</div><button class="primary" data-action="create-group">グループを作る</button></div><div id="chatDyn">${chatListHTML()}</div><p class="notice">セットアップで貼ったルールが有効なら、個人チャットとグループのトークは本人たちだけが読めます。</p>`}
+function roomTitle(){let r=chat.room;return r.type==='g'?(groups.find(g=>g.id===r.rid)?.name||'グループ'):nameOf(r.rid)}
+function chatRoom(){let r=chat.room;content.innerHTML=`<button class="back" data-action="chat-back">← トーク一覧</button><h1 id="roomTitle">${esc(roomTitle())}</h1><div class="desc">${r.type==='g'?'グループチャット':'個人チャット'}</div><div class="panel"><div class="msgs" id="msgs"></div>${canWriteShared()?`<div class="chat-input"><textarea class="field" id="chatInput" rows="1" maxlength="1000" placeholder="メッセージを入力"></textarea><button class="primary" data-action="send-msg">送信</button></div>`:'<div class="status">閲覧者は読むだけです。</div>'}</div><p class="notice">Ctrl（Mac は ⌘）+ Enter でも送信できます。</p>`;paintMsgs()}
+function paintMsgs(){let el=$('#msgs');if(!el)return;let near=!el.dataset.init||el.scrollHeight-el.scrollTop-el.clientHeight<80,dm=chat.room&&chat.room.type==='d';el.dataset.init='1';el.innerHTML=chat.msgs.length?chat.msgs.map(m=>{let mine=m.uid===uid,t=new Date(m.ts||0).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});return `<div class="msg ${mine?'me':'other'}">${mine||dm?'':`<div class="msg-name">${esc(nameOf(m.uid))}</div>`}<div class="bubble-row"><div class="bubble">${esc(m.text)}</div><div class="msg-time">${esc(t)}</div></div></div>`}).join(''):'<div class="empty">最初のメッセージを送ってみよう。</div>';if(near)el.scrollTop=el.scrollHeight}
+function openRoom(type,rid){if(!db)return;let id=type==='g'?'g_'+safeId(rid):dmId(uid,rid);closeRoom();chat.room={type,rid,id};chat.msgs=[];try{chat.unsub=db.collection('chats/'+id+'/msgs').orderBy('ts').limit(200).onSnapshot(s=>{chat.msgs=s.docs.map(x=>({id:x.id,...x.data()}));ensureNames(chat.msgs.map(m=>m.uid));paintMsgs()},()=>{})}catch(e){}render()}
+function closeRoom(){if(chat.unsub){try{chat.unsub()}catch{}}chat.unsub=null;chat.room=null;chat.msgs=[]}
+function sendMsg(){let el=$('#chatInput');if(!el||!db||!chat.room)return;if(!guardWrite())return;let text=el.value.trim();if(!text)return;el.value='';let id=chat.room.id;shareWrite(async()=>{try{await db.collection('chats/'+id+'/msgs').add({uid,text:text.slice(0,1000),ts:Date.now()})}catch(err){let i=$('#chatInput');if(i&&!i.value)i.value=text;throw err}})}
+function chatRefresh(){if(chat.room){let t=$('#roomTitle');if(t)t.textContent=roomTitle();paintMsgs();return}let d=$('#chatDyn');if(!d)return;let keep=new Set([...document.querySelectorAll('[data-gm]:checked')].map(x=>x.dataset.gm));d.innerHTML=chatListHTML();let c=$('#gmChips');if(c)c.innerHTML=gmChipsHTML(keep)}
+/* ---- add to home screen ---- */
+let installEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;let b=$('#installBtn');if(b)b.hidden=false});
+(function(){try{const mk=n=>{let c=document.createElement('canvas');c.width=c.height=n;let x=c.getContext('2d');x.fillStyle='#f3dfe2';x.fillRect(0,0,n,n);x.font=Math.round(n*.6)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('📒',n/2,n*.54);return c.toDataURL('image/png')};let l=document.createElement('link');l.rel='apple-touch-icon';l.href=mk(180);document.head.appendChild(l);if(/^https?:/.test(location.protocol)){let m={name:'MY APP',short_name:'MY APP',start_url:location.pathname,display:'standalone',background_color:'#f7f3ef',theme_color:'#f7f3ef',icons:[{src:mk(192),sizes:'192x192',type:'image/png'},{src:mk(512),sizes:'512x512',type:'image/png'}]};let k=document.createElement('link');k.rel='manifest';k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(k)}}catch{}})();
+function homeAddHTML(){let ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);let steps=ios?'Safariでアプリのリンクを開く → 画面下の共有ボタン（□に↑）→「ホーム画面に追加」を押してね。':and?'Chromeでアプリのリンクを開く → 右上のメニュー（︙）→「ホーム画面に追加」または「アプリをインストール」を押してね。':'ブラウザでアプリのリンクを開き、メニューから「ホーム画面に追加」または「インストール」を選んでね。';return `<div class="panel"><b>ホーム画面に追加</b><p class="notice">${steps}</p><button class="primary" id="installBtn" data-action="install-app" ${installEv?'':'hidden'}>ホーム画面に追加する</button><p class="notice" style="margin-top:8px">追加するときは、SafariやChromeでこのページを開いてから行ってね。</p></div>`}
+/* ---- share link (settings) ---- */
+/* ---- roles ---- */
+const ROLE_LABEL={admin:'管理者',member:'参加者',viewer:'閲覧者'};
+const roleOf=id=>(owners.has(id)||(id===uid&&iAmOwner))?'admin':(roles[id]||'member');
+const myRole=()=>roleOf(uid);
+const canWriteShared=()=>myRole()!=='viewer';
+const viewerNotice=()=>`<div class="panel"><div class="status">あなたは閲覧者です。見ることだけできます。</div></div>`;
+function guardWrite(){if(canWriteShared())return true;notify('閲覧のみの権限です。書き込みは管理者に変えてもらってね。');return false}
+function roleListHTML(){if(!uid)return'';if(myRole()!=='admin')return `<p class="notice">あなたの権限：${ROLE_LABEL[myRole()]}</p>`;let ms=members.filter(m=>m!==uid);return `<p class="notice">あなたの権限：管理者</p>`+(ms.length?ms.map(m=>`<div class="entry"><div class="entry-head"><b class="entry-title">${esc(nameOf(m))}</b><select class="softbtn" data-role="${esc(m)}" ${owners.has(m)?'disabled':''}>${['admin','member','viewer'].map(r=>`<option value="${r}" ${roleOf(m)===r?'selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select></div></div>`).join(''):'<div class="empty">アカウントを作った友だちがここに表示されます。</div>')}
+function settingsRoles(){let el=$('#roleList');if(el)el.innerHTML=roleListHTML()}
+/* ---- invite button (settings) ---- */
+function settingsMembers(){let el=$('#memberPills');if(!el)return;let ms=friendList();el.innerHTML=ms.length?ms.map(m=>`<label>${esc(nameOf(m))}</label>`).join(''):'<span class="notice">まだ友だちがいません。コードで追加してね。</span>'}/* ---- shared data plumbing ---- */
+function refreshShared(){let r=myRole();if(r!==lastRole){lastRole=r;rerenderIfShared();return}document.querySelectorAll('.regStatus').forEach(el=>{el.innerHTML=regStatusHTML()});if(page==='calendar'&&calMode==='shared'&&$('#calDyn'))$('#calDyn').innerHTML=calDynHTML();if(page==='shopping'&&shopMode==='shared'&&$('#shopDyn'))$('#shopDyn').innerHTML=shopDynHTML();if(page==='chat'&&shareState==='ready'){if(!chat.room&&!$('#chatDyn')&&!$('#nickInput'))render();else chatRefresh()}if(page==='settings'){settingsMembers();settingsRoles()}}
+function rerenderIfShared(){if((page==='calendar'&&calMode==='shared')||(page==='shopping'&&shopMode==='shared')||page==='chat'||page==='settings'||page==='home')render()}
+async function ensureNames(ids){ids=[...new Set(ids.filter(i=>i&&!names[i]))];if(!ids.length||!user)return;try{let ps=await user.profiles(ids);ids.forEach(i=>{names[i]=(ps[i]&&ps[i].name)||'ゲスト'});refreshShared()}catch{}}
+/* ---- serverless P2P sharing (Trystero) ---- */
+let fbCfg=null;
+let p2pRoom=null;
+let p2pStates={};
+let p2pCallbacks=new Map();
+function genRoomCode(){
+ let r='';for(let i=0;i<10;i++)r+=ALPHA[Math.floor(Math.random()*ALPHA.length)];
+ return 'MY-'+r.slice(0,5)+'-'+r.slice(5);
+}
+function loadCfg(){
+ try{
+  let m=(location.hash||'').match(/#room=(MY-[A-Z0-9-]+)/i);
+  if(m){fbCfg=m[1].toUpperCase().replace(/[^A-Z0-9-]/g,'');localStorage.setItem('p2pRoom',fbCfg);history.replaceState(null,'',location.pathname+location.search)}
+ }catch{}
+ try{fbCfg=localStorage.getItem('p2pRoom')||fbCfg}catch{}
+ return fbCfg;
+}
+function parseInvite(t){let c=String(t||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');return /^MY-[A-Z0-9]{5}-[A-Z0-9]{5}$/.test(c)?c:''}
+function inviteCode(){return fbCfg||''}
+function inviteLink(){if(!fbCfg||!/^https?:/.test(location.protocol))return'';return location.origin+location.pathname+'#room='+encodeURIComponent(fbCfg)}
+function docsFor(path){
+ let ns=path.startsWith('sharedEvents')?'sharedEvents':path.startsWith('sharedShop')?'sharedShop':path.startsWith('groups')?'groups':path.startsWith('roles')?'roles':path.startsWith('members')?'members':path.startsWith('friends')?'friends':path.startsWith('chats')?'chats':'';
+ if(!ns)return [];
+ let state=p2pStates[ns]?._state||{};
+ if(ns==='chats'){
+  let key=path.split('/')[1];if(!key)return[];
+  return (state[key]||[]).map(x=>({id:x.id,...x}));
+ }
+ if(ns==='roles'||ns==='members'||ns==='friends'||ns==='sharedEvents'||ns==='sharedShop'||ns==='groups')return Object.entries(state).map(([id,d])=>({id,...d}));
+ return[];
+}
+function notifyCallbacks(path){
+ for(let [prefix,fns] of p2pCallbacks){
+  if(path.startsWith(prefix))fns.forEach(fn=>fn(docsFor(prefix)));
+ }
+}
+async function p2pMutate(ns,key,mutator){
+ if(!p2pStates[ns])p2pStates[ns]={};
+ let state=p2pStates[ns]._state||p2pStates[ns];
+ if(!p2pStates[ns]._state)p2pStates[ns]._state=state;
+ if(!p2pStates[ns].set)return;
+ await p2pStates[ns].set(prev=>{let next=JSON.parse(JSON.stringify(prev||{}));mutator(next);return next});
+}
+async function initShared(){
+ let roomCode=loadCfg();
+ if(!roomCode){shareState='setup';rerenderIfShared();return}
+ shareState='connecting';rerenderIfShared();
+ try{
+  let mod=window.TrysteroP2P;
+  if(!mod||!mod.joinRoom)throw new Error('P2P library could not be loaded');
+  p2pRoom=mod.joinRoom({appId:'my-app.tatsukifuuki-netizen.net',password:roomCode},roomCode);
+  let self=await p2pRoom.getSelf();
+  uid=self.userId;
+  iAmOwner=localStorage.getItem('p2pOwner')===roomCode;
+  if(iAmOwner)owners.add(uid);else owners.delete(uid);
+  canDb=true;
+  let namespaces=['sharedEvents','sharedShop','groups','roles','members','friends','chats'];
+  for(let ns of namespaces){
+   let st=p2pRoom.makeState(ns,{});
+   p2pStates[ns]={_state:st,set:st.set.bind(st)};
+   st.onChange(next=>{p2pStates[ns]._state=next;p2pStates[ns].set=st.set.bind(st);for(let [prefix,fns] of p2pCallbacks){if(prefix.startsWith(ns)||ns.startsWith(prefix))fns.forEach(fn=>fn(docsFor(prefix)));}});
+  }
+  user={id:async()=>uid,me:async()=>({id:uid,name:account?account.nick:''}),can:async()=>true,profiles:async ids=>{let o={};(ids||[]).forEach(i=>o[i]={name:nicks[i]||names[i]||'ゲスト'});return o},isOwner:async()=>iAmOwner};
+  db={
+   collection:path=>{
+    let prefix=path.replace(/\\/g,'/');
+    let snapshot=()=>({docs:docsFor(prefix).map(d=>({id:d.id,data:()=>{let d2={...d};delete d2.id;return d2}}))});
+    let q={
+     orderBy(){return q},
+     limit(){return q},
+     onSnapshot(fn){
+      if(!p2pCallbacks.has(prefix))p2pCallbacks.set(prefix,new Set());
+      p2pCallbacks.get(prefix).add(fn);
+      queueMicrotask(()=>fn(snapshot()));
+      return()=>{p2pCallbacks.get(prefix)?.delete(fn)};
+     },
+     get:async()=>snapshot(),
+     add:async d=>{
+      let id='x_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+      if(prefix.startsWith('chats/')){
+       let room=prefix.split('/')[1];
+       await p2pMutate('chats',room,st=>{
+        if(!st[room])st[room]=[];
+        st[room].push({...d,id,ts:d.ts||Date.now()});
+       });
+      }else{
+       let ns=prefix;
+       await p2pMutate(ns,id,st=>{
+        st[id]={...d,id,ts:d.ts||Date.now()};
+       });
+      }
+      return{id};
+     }
+    };
+    return q;
+   },
+   doc:path=>({
+    set:async d=>{
+     let parts=path.split('/'),ns=parts[0];
+     if(ns==='chats'){
+      let room=parts[1],id=parts[3];
+      return p2pMutate(ns,room,st=>{
+       if(!st[room])st[room]=[];
+       let i=st[room].findIndex(x=>x.id===id);
+       if(i>=0)st[room][i]={...d,id,ts:d.ts||Date.now()};
+       else st[room].push({...d,id,ts:d.ts||Date.now()});
+      });
+     }
+     let id=parts[1];
+     return p2pMutate(ns,id,st=>{
+      st[id]={...d,id,ts:d.ts||Date.now()};
+     });
+    },
+    update:async d=>{
+     let parts=path.split('/'),ns=parts[0],id=parts[1];
+     return p2pMutate(ns,id,st=>{
+      st[id]={...(st[id]||{}),...d,id,ts:d.ts||Date.now()};
+     });
+    },
+    delete:async()=>{
+     let parts=path.split('/'),ns=parts[0],id=parts[1];
+     return p2pMutate(ns,id,st=>{delete st[id]});
+    },
+    get:async()=>{
+     let parts=path.split('/'),a=docsFor(parts[0]).find(x=>x.id===parts[1]);
+     return{exists:!!a,data:()=>a||{}};
+    }
+   })
+  };
+  const sub=(path,fn)=>{
+   db.collection(path).onSnapshot(s=>{let a=Array.isArray(s)?s:s.docs.map(x=>({id:x.id,...x.data()}));fn(a);refreshShared()},()=>{})
+  };
+  sub('sharedEvents',a=>{sharedEvents=a;ensureNames(a.map(x=>x.by))});
+  sub('sharedShop',a=>{sharedShop=a;ensureNames(a.map(x=>x.by))});
+  sub('groups',a=>{groups=a});
+  sub('roles',a=>{roles={};owners=new Set();a.forEach(x=>{if(x.uid){roles[x.uid]=x.role;if(x.owner)owners.add(x.uid)}});rolesLoaded=true;if(iAmOwner&&!owners.has(uid))shareWrite(()=>db.doc('roles/'+safeId(uid)).set({uid,role:'admin',owner:true,ts:Date.now()}))});
+  sub('members',a=>{
+   nicks={};codes={};a.forEach(x=>{if(x.uid&&x.nick){nicks[x.uid]=x.nick;if(x.code)codes[x.code]=x.uid}});
+   members=Object.keys(nicks);membersLoaded=true;
+   friendIds=new Set(members.filter(m=>m!==uid));ensureNames(members);
+   if(!account&&nicks[uid]){let c=Object.keys(codes).find(k=>codes[k]===uid)||genCode(codes);account={nick:nicks[uid],code:c};saveAccount()}
+   syncAccount();processPending();
+  });
+  sub('friends',a=>{friendIds=new Set();a.forEach(x=>{if(x.a===uid)friendIds.add(x.b);else if(x.b===uid)friendIds.add(x.a)});members.forEach(m=>{if(m!==uid)friendIds.add(m)});ensureNames([...friendIds])});
+  shareState='ready';
+  syncAccount();
+  rerenderIfShared();
+ }catch(e){
+  shareState='off';rerenderIfShared();notify('共有ルームにつながりませんでした。ネットワークと招待コードを確認してください。');
+ }
+}
+function render(){if(page==='home')home();else if(page==='diary')diary();else if(page==='memo')memo();else if(page==='calendar'||page==='schedule')calendar();else if(page==='todo')todo();else if(page==='shopping')shopping();else if(page==='fortune')fortune();else if(page==='timer')timer();else if(page==='stopwatch')stopwatch();else if(page==='alarm')alarm();else if(page==='weather')weather();else if(page==='calculator')calculator();else if(page==='chat')chatPage();else if(page==='setup')setupPage();else if(page==='settings')settings()}
+function safeCalc(expr){let tokens=expr.match(/\d+(?:\.\d+)?|[+\-*/]/g);if(!tokens||tokens.join('')!==expr)throw Error('式が正しくありません');let i=0;function factor(){if(tokens[i]==='-'){i++;return-factor()}if(tokens[i]==='+'){i++;return factor()}let n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error();return n}function term(){let v=factor();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],n=factor();v=op==='*'?v*n:v/n}return v}function sum(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],n=term();v=op==='+'?v+n:v-n}return v}let n=sum();if(i!==tokens.length||!Number.isFinite(n))throw Error('計算できません');return String(Number(n.toPrecision(12)))}
+function delItem(type,i,id){if(type==='sevent'){if(!guardWrite())return;shareWrite(()=>db.doc('sharedEvents/'+id).delete());return}if(type==='sshop'){if(!guardWrite())return;shareWrite(()=>db.doc('sharedShop/'+id).delete());return}let key={diary:'myDiaries',memo:'myMemos',event:'myEvents',todo:'myTodos',shop:'myShopping',alarm:'myAlarms'}[type];let a=read(key);if(type==='event')a=a.filter(x=>String(x.id)!==String(id));else a.splice(Number(i),1);write(key,a);render()}
+function addItem(key,text){let a=read(key);a.push({text,done:false});write(key,a);render()}
+document.addEventListener('change',e=>{let s=e.target.closest&&e.target.closest('[data-role]');if(!s||!db)return;if(myRole()!=='admin'){notify('権限を変えられるのは管理者だけです。');settingsRoles();return}let id=s.dataset.role,r=s.value;if(!ROLE_LABEL[r]||owners.has(id)||id===uid)return;shareWrite(()=>db.doc('roles/'+safeId(id)).set({uid:id,role:r,ts:Date.now()}));notify(nameOf(id)+'を'+ROLE_LABEL[r]+'にしたよ。')});
+document.addEventListener('keydown',e=>{if(e.target&&(e.target.id==='codeInput'||e.target.id==='friendInput')&&e.key==='Enter'){e.preventDefault();let b=document.querySelector(e.target.id==='codeInput'?'[data-action="connect-code"]':'[data-action="add-friend"]');if(b)b.click();return}if(e.target&&e.target.id==='chatInput'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendMsg()}});
+document.addEventListener('click',e=>{let tab=e.target.closest('[data-tab]');if(tab){go(tab.dataset.tab);return}let op=e.target.closest('[data-open]');if(op){go(op.dataset.open);return}let rm=e.target.closest('[data-room]');if(rm){openRoom(rm.dataset.room,rm.dataset.rid);return}let day=e.target.closest('[data-date]');if(day){selectedDate=day.dataset.date;calendarMonth=new Date(selectedDate+'T00:00:00');calendarMonth.setDate(1);render();return}let preset=e.target.closest('[data-min]');if(preset){let v=preset.dataset.min;$('#timerMinutes').value=v;timerLeft=Number(v)*60;let d=$('#timerDisplay');if(d)d.textContent=fmt(timerLeft);return}let act=e.target.closest('[data-action]')?.dataset.action;if(act==='back'){back();return}if(act==='new-animal'){let next;do{next=animals[Math.floor(Math.random()*animals.length)]}while(next===mascot);mascot=next;render();return}
+if(act==='cal-mine'){calMode='mine';render();return}if(act==='cal-shared'){calMode='shared';render();return}if(act==='shop-mine'){shopMode='mine';render();return}if(act==='shop-shared'){shopMode='shared';render();return}
+if(act==='chat-back'){closeRoom();render();return}if(act==='save-nick'){let n=$('#nickInput').value.trim();if(!n)return notify('ニックネームを入れてね。');n=n.slice(0,20);if(account)account.nick=n;else account={nick:n,code:genCode(codes)};saveAccount();syncAccount();notify('保存したよ。');render();return}if(act==='connect-code'){let raw=$('#codeInput').value.trim();if(!raw){notify('友だちのコードを入れてね。');return}if(normCode(raw).length===8){addFriend(raw).then(ok=>{let i=$('#codeInput');if(ok&&i)i.value=''});return}notify('友だちのコードは8文字だよ。もう一度見てね。');return}if(act==='go-setup'){go('setup');return}if(act==='connect-invite'){let i=$('#connInput'),code=parseInvite(i&&i.value);if(!code){notify('招待コードが読み取れません。もう一度コピーして貼ってね。');return}try{localStorage.setItem('p2pRoom',code);localStorage.removeItem('p2pOwner')}catch{}notify('ルームに参加します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-invite'){let i=$('#inviteCode'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inviteCode()).then(()=>notify('招待コードをコピーしたよ。'),sel)}else sel();return}
+if(act==='create-room'){let code=genRoomCode();try{localStorage.setItem('p2pRoom',code);localStorage.setItem('p2pOwner',code)}catch{}notify('ルームを作ったよ。招待コードを友だちに送ってね。');setTimeout(()=>location.reload(),600);return}
+if(act==='save-cfg'){let code=parseInvite($('#cfgInput').value);if(!code){notify('招待コード（例：MY-12345-67890）を入れてね。');return}try{localStorage.setItem('p2pRoom',code);localStorage.removeItem('p2pOwner')}catch{}notify('ルームに参加します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-rules'){let i=$('#rulesText'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(RULES_TEXT).then(()=>notify('ルールをコピーしたよ。'),sel)}else sel();return}if(act==='install-app'){if(installEv){installEv.prompt();installEv=null;let b=$('#installBtn');if(b)b.hidden=true}return}if(act==='add-friend'){addFriend($('#friendInput').value).then(ok=>{let i=$('#friendInput');if(ok&&i)i.value=''});return}if(act==='copy-link'||act==='copy-mycode'){let my=act==='copy-mycode',i=$(my?'#myCode':'#fixedLink'),t=my?fmtCode(account&&account.code):inviteLink(),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>notify('コピーしたよ。'),sel)}else sel();return}if(act==='go-chat'){go('chat');return}if(act==='send-msg'){sendMsg();return}
+if(act==='create-group'){let name=$('#groupName').value.trim();if(!guardWrite())return;if(!name)return notify('グループ名を入れてね。');let sel=[...document.querySelectorAll('[data-gm]:checked')].map(x=>x.dataset.gm);shareWrite(()=>db.collection('groups').add({name:name.slice(0,40),members:[uid,...sel],by:uid,ts:Date.now()}));$('#groupName').value='';document.querySelectorAll('[data-gm]').forEach(x=>x.checked=false);notify('グループを作ったよ。');return}
+if(act==='diary-write'){diaryMode='write';render();return}if(act==='diary-book'){diaryMode='book';render();return}if(act==='save-diary'||act==='save-diary-book'){let text=$('#diaryText').value.trim();if(!text)return notify('日記を書いてね。');let a=read('myDiaries');a.push({date:$('#diaryDate')?.value||today(),title:$('#diaryTitle')?.value.trim()||'',text});write('myDiaries',a);render();return}
+if(act==='save-memo'){let title=$('#memoTitle').value.trim(),text=$('#memoText').value.trim();if(!title&&!text)return notify('メモを書いてね。');let a=read('myMemos');a.push({title,text});write('myMemos',a);render();return}
+if(act==='save-event'){let title=$('#eventTitle').value.trim();if(!title)return notify('予定名を書いてね。');let date=$('#eventDate').value||selectedDate,time=$('#eventTime').value;if(calMode==='shared'){if(!db)return notify('共有につながっていません。');if(!guardWrite())return;shareWrite(()=>db.collection('sharedEvents').add({date,title,time,by:uid,ts:Date.now()}))}else{let a=read('myEvents');a.push({id:Date.now(),date,title,time,text:''});write('myEvents',a)}selectedDate=date;calendarMonth=new Date(selectedDate+'T00:00:00');calendarMonth.setDate(1);render();return}if(act==='month-prev'){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);render();return}if(act==='month-next'){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);render();return}if(act==='calendar-today'){selectedDate=today();calendarMonth=new Date();calendarMonth.setDate(1);render();return}
+if(act==='add-todo'){let v=$('#todoInput').value.trim();if(v)addItem('myTodos',v);return}if(act==='add-shop'){let v=$('#shopInput').value.trim();if(!v)return;if(shopMode==='shared'){if(!db)return notify('共有につながっていません。');if(!guardWrite())return;shareWrite(()=>db.collection('sharedShop').add({text:v.slice(0,100),done:false,by:uid,ts:Date.now()}));$('#shopInput').value='';return}addItem('myShopping',v);return}
+if(act==='save-alarm'){let time=$('#alarmTime').value;if(!time)return notify('時刻を選んでね。');let a=read('myAlarms');a.push({id:Date.now(),time});write('myAlarms',a);render();return}
+if(act==='draw'){let ranks=[['大吉','とても良い日。新しいことに挑戦してみよう。'],['中吉','落ち着いて進めると良いことがありそう。'],['小吉','小さな幸せを見つけられる日。'],['吉','いつも通りを大切に。'],['末吉','焦らずゆっくり進めよう。'],['凶','無理せず、慎重に過ごそう。']];let rank=ranks[Math.floor(Math.random()*ranks.length)],colors=['さくら色','ミントグリーン','空色','ラベンダー','クリーム色'],items=['お気に入りのペン','温かい飲み物','小さなノート','好きな音楽','ハンカチ'];let paper=$('#fortunePaper');paper.classList.remove('reveal');void paper.offsetWidth;paper.innerHTML=`<div style="font-size:12px;color:#9a8588">今日の運勢</div><div class="fortune-rank">${rank[0]}</div><div class="fortune-detail">${rank[1]}<br>ラッキーカラー：${colors[Math.floor(Math.random()*colors.length)]}<br>ラッキーアイテム：${items[Math.floor(Math.random()*items.length)]}</div>`;paper.classList.add('reveal');return}
+if(act==='timer-start'){if(timerLeft<=0)timerLeft=Math.max(1,Math.min(999,Number($('#timerMinutes').value)||1))*60;if(timerId)clearInterval(timerId);timerId=setInterval(()=>{timerLeft=Math.max(0,timerLeft-1);let d=$('#timerDisplay');if(d)d.textContent=fmt(timerLeft);if(timerLeft===0){clearInterval(timerId);timerId=null;notify('タイマー終了！')}},1000);return}if(act==='timer-stop'){clearInterval(timerId);timerId=null;return}if(act==='timer-reset'){clearInterval(timerId);timerId=null;timerLeft=0;let d=$('#timerDisplay');if(d)d.textContent=fmt(0);return}
+if(act==='watch-start'){if(!watchId){watchStart=Date.now()-watchElapsed;watchId=setInterval(()=>{watchElapsed=Date.now()-watchStart;let d=$('#watchDisplay');if(d)d.textContent=fmtMs(watchElapsed)},50);let b=document.querySelector('[data-action="watch-start"]');if(b)b.textContent='計測中';}return}if(act==='watch-stop'){clearInterval(watchId);watchId=null;let b=document.querySelector('[data-action="watch-start"]');if(b)b.textContent='再開';return}if(act==='watch-reset'){clearInterval(watchId);watchId=null;watchElapsed=0;watchLaps=[];render();return}if(act==='watch-lap'){if(watchId){watchLaps.push(watchElapsed);render()}return}
+if(act==='weather-refresh'){loadWeather();return}if(act==='self-test'){let checks=[['画面表示',!!$('#content')],['保存機能',typeof localStorage!=='undefined'],['計算機',safeCalc('2+3')==='5'],['動物データ',animals.length>=5],['共有・チャット',shareState==='ready']];let out=$('#testResult');out.innerHTML=checks.map(([n,ok])=>`${ok?'✓':'×'} ${n}`).join('<br>')+'<br><b>'+ (checks.every(x=>x[1])?'基本テスト成功！':'一部テストに失敗')+'</b>';return}
+let del=e.target.closest('[data-del]');if(del){delItem(del.dataset.del,del.dataset.i,del.dataset.id);return}
+let check=e.target.closest('[data-check]');if(check){if(check.dataset.check==='sshop'){if(!guardWrite()){check.checked=!check.checked;return}let id=check.dataset.id,v=check.checked;shareWrite(()=>db.doc('sharedShop/'+id).update({done:v}));return}let key=check.dataset.check==='todo'?'myTodos':'myShopping',a=read(key);a[Number(check.dataset.i)].done=check.checked;write(key,a);render();return}
+let c=e.target.closest('[data-calc]');if(c){let k=c.dataset.calc;if(k==='clear')calc='';else if(k==='back')calc=calc.slice(0,-1);else if(k==='='){try{calc=safeCalc(calc)}catch{calc='';$('#calcScreen').textContent='エラー';return}}else if(k==='percent'){try{calc=String(Number(safeCalc(calc))/100)}catch{calc=''}}else if(calc.length<35)calc+=k;$('#calcScreen').textContent=calc||'0';return}
+});
+// Keyboard-independent app initialization and alarm checks while the page is open.
+setInterval(()=>{if(page!=='alarm')return;let now=new Date(),hm=now.toTimeString().slice(0,5),day=today(),fired=read('myAppFiredAlarms');read('myAlarms').forEach(a=>{let key=day+'_'+a.id;if(a.time===hm&&!fired.includes(key)){fired.push(key);notify('アラーム！ '+a.time)}});write('myAppFiredAlarms',fired.slice(-100))},15000);
+render();nav();initShared();
+</script></body></html>

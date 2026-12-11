@@ -1,19 +1,24 @@
 # MY APP
 
-A Japanese single-page daily utility app with real-time peer-to-peer sharing. No database or Firebase project setup is required.
+A Japanese daily-utility app with real-time shared calendar events, shopping lists, and chat. Shared data is stored in Firebase Cloud Firestore, so it remains available when the person who added it closes the app.
 
-## Download and run
+## First-time setup
 
-1. Select **Code → Download ZIP** above and extract it, or download `my-app-standalone.html` and `trystero.bundle.js` into the same folder.
-2. Open `my-app-standalone.html` from an HTTPS-hosted website. The P2P library is loaded from the adjacent JS file.
-3. In **Settings**, create a room, then tap **LINEなどで招待** to send the invite link using your phone's share menu.
+1. Open the app and go to **Settings → 最初に設定する人はこちら**.
+2. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/) and add a web app.
+3. Enable **Authentication → Sign-in method → Anonymous**.
+4. Create **Cloud Firestore** in production mode. In the **Rules** tab, paste the rules shown in the app and publish them.
+5. In Authentication settings, add `tatsukifuuki-netizen.github.io` to **Authorized domains**.
+6. Paste the web app's `firebaseConfig` into the app's setup page and connect.
+7. In Settings, choose **LINEなどで招待** and send the link. Friends can join by opening it.
 
-For browser security and cross-device sharing, host both files together on GitHub Pages or another HTTPS static host. Invite links open the app and join the same room automatically. P2P signaling requires an internet connection and may be restricted by some networks. Shared state is retained while at least one peer keeps the room online; this is not durable cloud storage.
+The Firebase web configuration is included in the invite link; it is not a private key. Firestore rules control access. Firebase has free usage limits; charges may apply if usage exceeds the free tier.
 
-Personal notes, diary, and private lists remain stored only in the current browser.
+Personal notes, diary, and private lists remain stored only in the current browser. Shared data created in the previous P2P-only version is not automatically transferred to Firebase.
 
-## Direct download
+## Download and host
+
+Download `my-app-standalone.zip`, extract it, and upload `index.html` plus `my-app-standalone.html` to a static HTTPS host such as GitHub Pages. For GitHub Pages, open repository **Settings → Pages**, choose branch `main` and folder `/(root)`, then save. Firebase loads from Google's CDN, so no additional JavaScript bundle is required.
 
 - [Download app bundle (ZIP)](https://github.com/tatsukifuuki-netizen/my-app-standalone/raw/refs/heads/main/my-app-standalone.zip)
-- [Open app HTML](https://github.com/tatsukifuuki-netizen/my-app-standalone/blob/main/my-app-standalone.html)
-- [Download P2P library](https://github.com/tatsukifuuki-netizen/my-app-standalone/raw/refs/heads/main/trystero.bundle.js)
+- [Open the repository](https://github.com/tatsukifuuki-netizen/my-app-standalone)

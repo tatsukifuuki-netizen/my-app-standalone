@@ -23,7 +23,6 @@
 .chat-input{display:flex;gap:8px;align-items:flex-end}.chat-input textarea{flex:1;margin:0;min-height:46px;height:46px;max-height:120px;resize:none}.chat-input .primary{width:auto;margin:0;padding:13px 18px}
 </style></head>
 <body><div class="app"><header class="top"><div><div class="brand">MY APP</div><div class="tagline">毎日を、ちょっと便利に。</div></div><div class="topdate" id="today"></div></header><main id="content"></main><nav class="bottom"><button data-tab="home" class="active"><span>⌂</span>ホーム</button><button data-tab="calendar"><span>▦</span>予定</button><button data-tab="memo"><span>▤</span>メモ</button><button data-tab="settings"><span>⚙</span>設定</button></nav></div>
-<script src="./trystero.bundle.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), content=$('#content');
@@ -105,14 +104,28 @@ service cloud.firestore {
     function myRole() { return exists(/databases/$(database)/documents/roles/$(request.auth.uid)) ? get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role : 'member'; }
     function isAdmin() { return isOwner() || myRole() == 'admin'; }
     function canWrite() { return signedIn() && myRole() != 'viewer'; }
-    function inRoom(room) { return room.matches('d_.*' + request.auth.uid + '.*') || (room.matches('g_.*') && request.auth.uid in get(/databases/$(database)/documents/groups/$(room[2:])).data.members); }
+    function inRoom(room) {
+      return room.matches('d_' + request.auth.uid + '_[^_]+') ||
+        room.matches('d_[^_]+_' + request.auth.uid) ||
+        (room.matches('g_[A-Za-z0-9]+') &&
+          exists(/databases/$(database)/documents/groups/$(room.split('_')[1])) &&
+          request.auth.uid in get(/databases/$(database)/documents/groups/$(room.split('_')[1])).data.members);
+    }
 
     match /meta/{id} { allow read: if signedIn(); allow create: if signedIn() && id == 'owner' && request.resource.data.uid == request.auth.uid; }
-    match /members/{id} { allow read: if signedIn(); allow write: if signedIn() && id == request.auth.uid && request.resource.data.uid == request.auth.uid; }
-    match /friends/{id} { allow read: if signedIn(); allow write: if signedIn() && (request.resource.data.a == request.auth.uid || request.resource.data.b == request.auth.uid); }
+    match /members/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && id == request.auth.uid && request.resource.data.uid == request.auth.uid;
+    }
+    match /friends/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (request.resource.data.a == request.auth.uid || request.resource.data.b == request.auth.uid);
+    }
     match /roles/{id} {
       allow read: if signedIn();
-      allow write: if isOwner() || (isAdmin() && (resource == null || resource.data.get('owner', false) != true) && request.resource.data.get('owner', false) != true);
+      allow create: if isOwner() || (isAdmin() && request.resource.data.get('owner', false) != true);
+      allow update: if isOwner() || (isAdmin() && resource.data.get('owner', false) != true && request.resource.data.get('owner', false) != true);
+      allow delete: if isOwner() || (isAdmin() && resource.data.get('owner', false) != true);
     }
     match /sharedEvents/{id} { allow read: if signedIn(); allow write: if canWrite(); }
     match /sharedShop/{id} { allow read: if signedIn(); allow write: if canWrite(); }
@@ -123,10 +136,11 @@ service cloud.firestore {
     }
   }
 }`;
-function setupPage(){content.innerHTML=`<button class="back" data-action="back">← ホームに戻る</button><h1>リアルタイム共有を始める</h1><div class="desc">アカウントやデータベースは不要です。招待コードだけでつながります。</div>
-<div class="panel"><b>1. 共有ルームを作る</b><p class="notice">あなたが「ルームを作る」を押すと、専用の招待コードができます。</p><button class="primary" data-action="create-room">ルームを作る</button></div>
-<div class="panel"><b>招待コードでも参加できます</b><p class="notice">友だちから受け取った招待コードを入れて「参加する」を押してください。</p><input class="field" id="cfgInput" placeholder="例：MY-1234ABCD" autocomplete="off" autocapitalize="characters"><button class="primary" data-action="save-cfg">参加する</button></div>
-<p class="notice">共有はブラウザ同士でリアルタイムに行われます。ルームを閉じても予定や買い物リストは、招待リンクを開いた参加者のブラウザに同期されます。</p>`}
+function setupPage(){content.innerHTML=`<button class="back" data-action="back">← ホームに戻る</button><h1>共有のセットアップ</h1><div class="desc">最初に一度だけ設定します。以後はクラウドに保存され、誰かがアプリを閉じても消えません。</div>
+<div class="panel"><b>1. Firebaseプロジェクトを用意</b><p class="notice">Firebase Consoleでプロジェクトを作成し、ウェブアプリを登録します。無料プランで始められます。</p><a class="softbtn" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Consoleを開く</a></div>
+<div class="panel"><b>2. サインインとデータベースを有効化</b><p class="notice">Authenticationの「匿名」を有効にし、Authenticationの設定にある「承認済みドメイン」に tatsukifuuki-netizen.github.io を追加します。次にCloud Firestoreを作成し、「ルール」に下のルールを貼って公開してください。</p><textarea class="field" id="rulesText" readonly style="min-height:210px;font-size:11px;font-family:monospace">${esc(RULES_TEXT)}</textarea><button class="softbtn" style="width:100%" data-action="copy-rules">ルールをコピー</button></div>
+<div class="panel"><b>3. firebaseConfigを貼り付け</b><p class="notice">ウェブアプリの設定に表示される firebaseConfig（apiKeyからappIdまで）を貼って「接続する」を押します。</p><textarea class="field" id="cfgInput" placeholder="const firebaseConfig = { apiKey: …"></textarea><button class="primary" data-action="save-cfg">接続する</button></div>
+<p class="notice">次に設定の「LINEなどで招待」からリンクを送れば、友だちはリンクを開くだけで参加できます。共有予定、買い物リスト、チャットはFirestoreに保存されます。</p>`}
 /* ---- chat ---- */
 const initial=s=>[...String(s||'?')][0]||'?';
 function gmChipsHTML(keep=new Set()){let ms=friendList();return ms.length?ms.map(m=>`<label><input type="checkbox" data-gm="${esc(m)}" ${keep.has(m)?'checked':''}>${esc(nameOf(m))}</label>`).join(''):'<span class="notice">まだ友だちがいないよ。コードで友だち追加してね。</span>'}
@@ -138,7 +152,7 @@ function chatPage(){if(!account){content.innerHTML=header('チャット','はじ
 function roomTitle(){let r=chat.room;return r.type==='g'?(groups.find(g=>g.id===r.rid)?.name||'グループ'):nameOf(r.rid)}
 function chatRoom(){let r=chat.room;content.innerHTML=`<button class="back" data-action="chat-back">← トーク一覧</button><h1 id="roomTitle">${esc(roomTitle())}</h1><div class="desc">${r.type==='g'?'グループチャット':'個人チャット'}</div><div class="panel"><div class="msgs" id="msgs"></div>${canWriteShared()?`<div class="chat-input"><textarea class="field" id="chatInput" rows="1" maxlength="1000" placeholder="メッセージを入力"></textarea><button class="primary" data-action="send-msg">送信</button></div>`:'<div class="status">閲覧者は読むだけです。</div>'}</div><p class="notice">Ctrl（Mac は ⌘）+ Enter でも送信できます。</p>`;paintMsgs()}
 function paintMsgs(){let el=$('#msgs');if(!el)return;let near=!el.dataset.init||el.scrollHeight-el.scrollTop-el.clientHeight<80,dm=chat.room&&chat.room.type==='d';el.dataset.init='1';el.innerHTML=chat.msgs.length?chat.msgs.map(m=>{let mine=m.uid===uid,t=new Date(m.ts||0).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});return `<div class="msg ${mine?'me':'other'}">${mine||dm?'':`<div class="msg-name">${esc(nameOf(m.uid))}</div>`}<div class="bubble-row"><div class="bubble">${esc(m.text)}</div><div class="msg-time">${esc(t)}</div></div></div>`}).join(''):'<div class="empty">最初のメッセージを送ってみよう。</div>';if(near)el.scrollTop=el.scrollHeight}
-function openRoom(type,rid){if(!db)return;let id=type==='g'?'g_'+safeId(rid):dmId(uid,rid);closeRoom();chat.room={type,rid,id};chat.msgs=[];try{chat.unsub=db.collection('chats/'+id+'/msgs').orderBy('ts').limit(200).onSnapshot(s=>{chat.msgs=s.docs.map(x=>({id:x.id,...x.data()}));ensureNames(chat.msgs.map(m=>m.uid));paintMsgs()},()=>{})}catch(e){}render()}
+function openRoom(type,rid){if(!db)return;let id=type==='g'?'g_'+safeId(rid):dmId(uid,rid);closeRoom();chat.room={type,rid,id};chat.msgs=[];try{chat.unsub=db.collection('chats/'+id+'/msgs').orderBy('ts').limit(200).onSnapshot(s=>{if(!chat.room||chat.room.id!==id)return;chat.msgs=s.docs.map(x=>({id:x.id,...x.data()}));ensureNames(chat.msgs.map(m=>m.uid));paintMsgs()},e=>{console.error('Chat listener failed:',e);notify('チャットを更新できません。ネット接続と共有設定を確認してください。')})}catch(e){console.error('Chat listener failed:',e);notify('チャットを開けませんでした。もう一度試してください。')}render()}
 function closeRoom(){if(chat.unsub){try{chat.unsub()}catch{}}chat.unsub=null;chat.room=null;chat.msgs=[]}
 function sendMsg(){let el=$('#chatInput');if(!el||!db||!chat.room)return;if(!guardWrite())return;let text=el.value.trim();if(!text)return;el.value='';let id=chat.room.id;shareWrite(async()=>{try{await db.collection('chats/'+id+'/msgs').add({uid,text:text.slice(0,1000),ts:Date.now()})}catch(err){let i=$('#chatInput');if(i&&!i.value)i.value=text;throw err}})}
 function chatRefresh(){if(chat.room){let t=$('#roomTitle');if(t)t.textContent=roomTitle();paintMsgs();return}let d=$('#chatDyn');if(!d)return;let keep=new Set([...document.querySelectorAll('[data-gm]:checked')].map(x=>x.dataset.gm));d.innerHTML=chatListHTML();let c=$('#gmChips');if(c)c.innerHTML=gmChipsHTML(keep)}
@@ -330,6 +344,136 @@ async function initShared(){
   shareState='off';rerenderIfShared();notify('共有ルームにつながりませんでした。ネットワークと招待コードを確認してください。');
  }
 }
+const LEGACY_FIREBASE_CONFIG=null;
+const LEGACY_FB_VER='10.12.5';
+const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
+function loadCfg(){
+ try{
+  let m=(location.hash||'').match(/#cfg=([A-Za-z0-9_-]+)/);
+  if(m){let j=JSON.parse(b64u.dec(m[1]));if(j&&j.apiKey&&j.projectId)localStorage.setItem('fbCfg',JSON.stringify(j));history.replaceState(null,'',location.pathname+location.search)}
+ }catch{}
+ try{let j=JSON.parse(localStorage.getItem('fbCfg')||'null');if(j&&j.apiKey&&j.projectId)return j}catch{}
+ return FIREBASE_CONFIG;
+}
+function parseCfg(text){
+ let o={};
+ ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'].forEach(k=>{
+  let m=String(text).match(new RegExp(k+'\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]'));
+  if(m)o[k]=m[1];
+ });
+ return o.apiKey&&o.projectId?o:null;
+}
+function parseInvite(t){
+ t=String(t||'').trim();
+ let c=parseCfg(t);if(c)return c;
+ try{let j=JSON.parse(b64u.dec(t.replace(/^MA-/,'').replace(/\s+/g,'')));if(j&&j.apiKey&&j.projectId)return j}catch{}
+ return null;
+}
+function inviteCode(){return fbCfg?'MA-'+b64u.enc(JSON.stringify(fbCfg)):''}
+function inviteLink(){if(!fbCfg||!/^https?:/.test(location.protocol))return'';return location.origin+location.pathname+'#cfg='+b64u.enc(JSON.stringify(fbCfg))}
+const legacyLoadScript=src=>new Promise((res,rej)=>{let s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Firebase library could not be loaded'));document.head.appendChild(s)});
+async function makeFirebase(cfg){
+ if(!(window.firebase&&firebase.initializeApp)){
+  const base='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+  await loadScript(base+'firebase-app-compat.js');
+  await Promise.all([loadScript(base+'firebase-auth-compat.js'),loadScript(base+'firebase-firestore-compat.js')]);
+ }
+ if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(cfg);
+ else if(firebase.app().options.projectId!==cfg.projectId)throw new Error('A different Firebase project is already active in this page.');
+ const auth=firebase.auth(),fs=firebase.firestore();
+ try{fs.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch{}
+ let u=auth.currentUser;
+ if(!u)u=(await auth.signInAnonymously()).user;
+ const q=r=>({orderBy:f=>q(r.orderBy(f)),limit:n=>q(r.limit(n)),onSnapshot:(a,b)=>r.onSnapshot(a,b),get:()=>r.get()});
+ const dref=r=>({set:d=>r.set(d),update:d=>r.update(d),delete:()=>r.delete(),get:()=>r.get()});
+ const dbx={collection:p=>{const c=fs.collection(p);return{...q(c),add:d=>c.add(d),doc:id=>dref(c.doc(id))}},doc:p=>dref(fs.doc(p))};
+ const ux={
+  id:async()=>u.uid,me:async()=>({id:u.uid,name:''}),can:async()=>true,profiles:async()=>({}),
+  isOwner:async()=>{const ref=fs.doc('meta/owner');await fs.runTransaction(async t=>{const s=await t.get(ref);if(!s.exists)t.set(ref,{uid:u.uid,ts:Date.now()})});const s=await ref.get();return !!(s.exists&&s.data().uid===u.uid)}
+ };
+ return{db:dbx,user:ux};
+}
+async function initShared(){
+ let timer=setTimeout(()=>{if(shareState==='connecting'){shareState='off';rerenderIfShared()}},20000);
+ try{
+  let cfg=loadCfg();
+  if(!cfg){clearTimeout(timer);shareState='setup';render();return}
+  fbCfg=cfg;
+  let {db:d,user:u}=await makeFirebase(cfg);
+  clearTimeout(timer);
+  uid=await u.id();if(!uid)throw new Error('Firebase did not return an authenticated user.');
+  db=d;user=u;iAmOwner=await u.isOwner();canDb=true;
+  const sub=(path,fn)=>db.collection(path).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));refreshShared()},e=>{console.error('Shared data listener failed:',e);notify('共有データを読み込めません。Firestoreのルールと接続を確認してください。')});
+  sub('sharedEvents',a=>{sharedEvents=a;ensureNames(a.map(x=>x.by))});
+  sub('sharedShop',a=>{sharedShop=a;ensureNames(a.map(x=>x.by))});
+  sub('groups',a=>{groups=a});
+  sub('roles',a=>{roles={};owners=new Set();a.forEach(x=>{if(x.uid){roles[x.uid]=x.role;if(x.owner)owners.add(x.uid)}});rolesLoaded=true;if(iAmOwner&&!owners.has(uid))shareWrite(()=>db.doc('roles/'+safeId(uid)).set({uid,role:'admin',owner:true,ts:Date.now()}))});
+  sub('members',a=>{nicks={};codes={};a.forEach(x=>{if(x.uid&&x.nick){nicks[x.uid]=x.nick;if(x.code)codes[x.code]=x.uid}});members=Object.keys(nicks);membersLoaded=true;if(!account&&nicks[uid]){let c=Object.keys(codes).find(k=>codes[k]===uid)||genCode(codes);account={nick:nicks[uid],code:c};saveAccount()}syncAccount();processPending();ensureNames(members)});
+  sub('friends',a=>{friendIds=new Set();a.forEach(x=>{if(x.a===uid)friendIds.add(x.b);else if(x.b===uid)friendIds.add(x.a)});ensureNames([...friendIds])});
+  shareState='ready';syncAccount();rerenderIfShared();
+ }catch(e){clearTimeout(timer);shareState='off';rerenderIfShared();console.error('Firebase initialization failed:',e);notify('Firebaseに接続できません。設定・匿名ログイン・Firestoreルールを確認してください。')}
+}
+const FIREBASE_CONFIG=null;
+const FB_VER='10.12.5';
+function loadCfg(){
+ try{let m=(location.hash||'').match(/#cfg=([A-Za-z0-9_-]+)/);if(m){let j=JSON.parse(b64u.dec(m[1]));if(j&&j.apiKey&&j.projectId)localStorage.setItem('fbCfg',JSON.stringify(j));history.replaceState(null,'',location.pathname+location.search)}}catch{}
+ try{let j=JSON.parse(localStorage.getItem('fbCfg')||'null');if(j&&j.apiKey&&j.projectId)return j}catch{}
+ return FIREBASE_CONFIG;
+}
+function parseCfg(text){
+ let o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'].forEach(k=>{let m=String(text).match(new RegExp(k+'\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]'));if(m)o[k]=m[1]});
+ return o.apiKey&&o.projectId?o:null;
+}
+function parseInvite(t){
+ t=String(t||'').trim();let c=parseCfg(t);if(c)return c;
+ try{let j=JSON.parse(b64u.dec(t.replace(/^MA-/,'').replace(/\s+/g,'')));if(j&&j.apiKey&&j.projectId)return j}catch{}
+ return null;
+}
+function inviteCode(){return fbCfg?'MA-'+b64u.enc(JSON.stringify(fbCfg)):''}
+function inviteLink(){if(!fbCfg||!/^https?:/.test(location.protocol))return'';return location.origin+location.pathname+'#cfg='+b64u.enc(JSON.stringify(fbCfg))}
+const loadScript=src=>new Promise((res,rej)=>{let s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Firebase library could not be loaded'));document.head.appendChild(s)});
+async function makeFirebase(cfg){
+ if(!(window.firebase&&firebase.initializeApp)){
+  const base='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
+  await loadScript(base+'firebase-app-compat.js');
+  await Promise.all([loadScript(base+'firebase-auth-compat.js'),loadScript(base+'firebase-firestore-compat.js')]);
+ }
+ if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(cfg);
+ else if(firebase.app().options.projectId!==cfg.projectId)throw new Error('A different Firebase project is already active.');
+ const auth=firebase.auth(),fs=firebase.firestore();
+ try{fs.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch{}
+ let u=auth.currentUser;
+ if(!u)u=await new Promise(resolve=>{let stop=auth.onAuthStateChanged(x=>{stop();resolve(x)})});
+ if(!u)u=(await auth.signInAnonymously()).user;
+ const q=r=>({orderBy:f=>q(r.orderBy(f)),limit:n=>q(r.limit(n)),onSnapshot:(a,b)=>r.onSnapshot(a,b),get:()=>r.get()});
+ const dref=r=>({set:d=>r.set(d),update:d=>r.update(d),delete:()=>r.delete(),get:()=>r.get()});
+ const dbx={collection:p=>{const c=fs.collection(p);return{...q(c),add:d=>c.add(d),doc:id=>dref(c.doc(id))}},doc:p=>dref(fs.doc(p))};
+ const ux={id:async()=>u.uid,me:async()=>({id:u.uid,name:''}),can:async()=>true,profiles:async()=>({}),isOwner:async()=>{const ref=fs.doc('meta/owner');await fs.runTransaction(async t=>{const s=await t.get(ref);if(!s.exists)t.set(ref,{uid:u.uid,ts:Date.now()})});const s=await ref.get();return !!(s.exists&&s.data().uid===u.uid)}};
+ return{db:dbx,user:ux};
+}
+async function initShared(){
+ let timer=setTimeout(()=>{if(shareState==='connecting'){shareState='off';rerenderIfShared()}},20000);
+ try{
+  let cfg=loadCfg();if(!cfg){clearTimeout(timer);shareState='setup';render();return}
+  fbCfg=cfg;let {db:d,user:u}=await makeFirebase(cfg);clearTimeout(timer);
+  uid=await u.id();if(!uid)throw new Error('Firebase did not return an authenticated user.');
+  db=d;user=u;iAmOwner=await u.isOwner();canDb=true;
+  const sub=(path,fn)=>db.collection(path).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));refreshShared()},e=>{console.error('Shared data listener failed:',e);notify('共有データを読み込めません。Firestoreのルールと接続を確認してください。')});
+  sub('sharedEvents',a=>{sharedEvents=a;ensureNames(a.map(x=>x.by))});
+  sub('sharedShop',a=>{sharedShop=a;ensureNames(a.map(x=>x.by))});
+  sub('groups',a=>{groups=a});
+  sub('roles',a=>{roles={};owners=new Set();a.forEach(x=>{if(x.uid){roles[x.uid]=x.role;if(x.owner)owners.add(x.uid)}});rolesLoaded=true;if(iAmOwner&&!owners.has(uid))shareWrite(()=>db.doc('roles/'+safeId(uid)).set({uid,role:'admin',owner:true,ts:Date.now()}))});
+  sub('members',a=>{nicks={};codes={};a.forEach(x=>{if(x.uid&&x.nick){nicks[x.uid]=x.nick;if(x.code)codes[x.code]=x.uid}});members=Object.keys(nicks);membersLoaded=true;if(!account&&nicks[uid]){let c=Object.keys(codes).find(k=>codes[k]===uid)||genCode(codes);account={nick:nicks[uid],code:c};saveAccount()}syncAccount();processPending();ensureNames(members)});
+  sub('friends',a=>{friendIds=new Set();a.forEach(x=>{if(x.a===uid)friendIds.add(x.b);else if(x.b===uid)friendIds.add(x.a)});ensureNames([...friendIds])});
+  shareState='ready';syncAccount();rerenderIfShared();
+ }catch(e){clearTimeout(timer);shareState='off';rerenderIfShared();console.error('Firebase initialization failed:',e);notify('Firebaseに接続できません。設定・匿名ログイン・Firestoreルールを確認してください。')}
+}
+const settingsBeforeCloud=settings;
+settings=function(){
+ settingsBeforeCloud();
+ let p=[...content.querySelectorAll('.panel p.notice')].find(x=>x.textContent.includes('直接同期'));
+ if(p)p.textContent='日記・メモはこのブラウザ内に保存されます。共有予定・買い物リスト・チャットはFirebaseに保存されるため、作った人がアプリを閉じても残ります。Firebaseの利用量が無料枠を超えると料金が発生する場合があります。';
+};
 function render(){if(page==='home')home();else if(page==='diary')diary();else if(page==='memo')memo();else if(page==='calendar'||page==='schedule')calendar();else if(page==='todo')todo();else if(page==='shopping')shopping();else if(page==='fortune')fortune();else if(page==='timer')timer();else if(page==='stopwatch')stopwatch();else if(page==='alarm')alarm();else if(page==='weather')weather();else if(page==='calculator')calculator();else if(page==='chat')chatPage();else if(page==='setup')setupPage();else if(page==='settings')settings()}
 function safeCalc(expr){let tokens=expr.match(/\d+(?:\.\d+)?|[+\-*/]/g);if(!tokens||tokens.join('')!==expr)throw Error('式が正しくありません');let i=0;function factor(){if(tokens[i]==='-'){i++;return-factor()}if(tokens[i]==='+'){i++;return factor()}let n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error();return n}function term(){let v=factor();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],n=factor();v=op==='*'?v*n:v/n}return v}function sum(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],n=term();v=op==='+'?v+n:v-n}return v}let n=sum();if(i!==tokens.length||!Number.isFinite(n))throw Error('計算できません');return String(Number(n.toPrecision(12)))}
 function delItem(type,i,id){if(type==='sevent'){if(!guardWrite())return;shareWrite(()=>db.doc('sharedEvents/'+id).delete());return}if(type==='sshop'){if(!guardWrite())return;shareWrite(()=>db.doc('sharedShop/'+id).delete());return}let key={diary:'myDiaries',memo:'myMemos',event:'myEvents',todo:'myTodos',shop:'myShopping',alarm:'myAlarms'}[type];let a=read(key);if(type==='event')a=a.filter(x=>String(x.id)!==String(id));else a.splice(Number(i),1);write(key,a);render()}
@@ -338,9 +482,9 @@ document.addEventListener('change',e=>{let s=e.target.closest&&e.target.closest(
 document.addEventListener('keydown',e=>{if(e.target&&(e.target.id==='codeInput'||e.target.id==='friendInput')&&e.key==='Enter'){e.preventDefault();let b=document.querySelector(e.target.id==='codeInput'?'[data-action="connect-code"]':'[data-action="add-friend"]');if(b)b.click();return}if(e.target&&e.target.id==='chatInput'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendMsg()}});
 document.addEventListener('click',e=>{let tab=e.target.closest('[data-tab]');if(tab){go(tab.dataset.tab);return}let op=e.target.closest('[data-open]');if(op){go(op.dataset.open);return}let rm=e.target.closest('[data-room]');if(rm){openRoom(rm.dataset.room,rm.dataset.rid);return}let day=e.target.closest('[data-date]');if(day){selectedDate=day.dataset.date;calendarMonth=new Date(selectedDate+'T00:00:00');calendarMonth.setDate(1);render();return}let preset=e.target.closest('[data-min]');if(preset){let v=preset.dataset.min;$('#timerMinutes').value=v;timerLeft=Number(v)*60;let d=$('#timerDisplay');if(d)d.textContent=fmt(timerLeft);return}let act=e.target.closest('[data-action]')?.dataset.action;if(act==='back'){back();return}if(act==='new-animal'){let next;do{next=animals[Math.floor(Math.random()*animals.length)]}while(next===mascot);mascot=next;render();return}
 if(act==='cal-mine'){calMode='mine';render();return}if(act==='cal-shared'){calMode='shared';render();return}if(act==='shop-mine'){shopMode='mine';render();return}if(act==='shop-shared'){shopMode='shared';render();return}
-if(act==='chat-back'){closeRoom();render();return}if(act==='save-nick'){let n=$('#nickInput').value.trim();if(!n)return notify('ニックネームを入れてね。');n=n.slice(0,20);if(account)account.nick=n;else account={nick:n,code:genCode(codes)};saveAccount();syncAccount();notify('保存したよ。');render();return}if(act==='connect-code'){let raw=$('#codeInput').value.trim();if(!raw){notify('友だちのコードを入れてね。');return}if(normCode(raw).length===8){addFriend(raw).then(ok=>{let i=$('#codeInput');if(ok&&i)i.value=''});return}notify('友だちのコードは8文字だよ。もう一度見てね。');return}if(act==='go-setup'){go('setup');return}if(act==='connect-invite'){let i=$('#connInput'),code=parseInvite(i&&i.value);if(!code){notify('招待コードが読み取れません。もう一度コピーして貼ってね。');return}try{localStorage.setItem('p2pRoom',code);localStorage.removeItem('p2pOwner')}catch{}notify('ルームに参加します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-invite'){let i=$('#inviteCode'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inviteCode()).then(()=>notify('招待コードをコピーしたよ。'),sel)}else sel();return}
-if(act==='create-room'){let code=genRoomCode();try{localStorage.setItem('p2pRoom',code);localStorage.setItem('p2pOwner',code)}catch{}notify('ルームを作ったよ。招待コードを友だちに送ってね。');setTimeout(()=>location.reload(),600);return}
-if(act==='save-cfg'){let code=parseInvite($('#cfgInput').value);if(!code){notify('招待コード（例：MY-12345-67890）を入れてね。');return}try{localStorage.setItem('p2pRoom',code);localStorage.removeItem('p2pOwner')}catch{}notify('ルームに参加します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-rules'){let i=$('#rulesText'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(RULES_TEXT).then(()=>notify('ルールをコピーしたよ。'),sel)}else sel();return}if(act==='install-app'){if(installEv){installEv.prompt();installEv=null;let b=$('#installBtn');if(b)b.hidden=true}return}if(act==='add-friend'){addFriend($('#friendInput').value).then(ok=>{let i=$('#friendInput');if(ok&&i)i.value=''});return}if(act==='copy-link'||act==='copy-mycode'){let my=act==='copy-mycode',i=$(my?'#myCode':'#fixedLink'),t=my?fmtCode(account&&account.code):inviteLink(),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>notify('コピーしたよ。'),sel)}else sel();return}if(act==='go-chat'){go('chat');return}if(act==='send-msg'){sendMsg();return}
+if(act==='chat-back'){closeRoom();render();return}if(act==='save-nick'){let n=$('#nickInput').value.trim();if(!n)return notify('ニックネームを入れてね。');n=n.slice(0,20);if(account)account.nick=n;else account={nick:n,code:genCode(codes)};saveAccount();syncAccount();notify('保存したよ。');render();return}if(act==='connect-code'){let raw=$('#codeInput').value.trim();if(!raw){notify('友だちのコードを入れてね。');return}if(normCode(raw).length===8){addFriend(raw).then(ok=>{let i=$('#codeInput');if(ok&&i)i.value=''});return}notify('友だちのコードは8文字だよ。もう一度見てね。');return}if(act==='go-setup'){go('setup');return}if(act==='connect-invite'){let i=$('#connInput'),cfg=parseInvite(i&&i.value);if(!cfg){notify('招待コードまたはfirebaseConfigが読み取れません。もう一度確認してね。');return}try{localStorage.setItem('fbCfg',JSON.stringify(cfg))}catch{}notify('Firebaseに接続します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-invite'){let i=$('#inviteCode'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inviteCode()).then(()=>notify('招待コードをコピーしたよ。'),sel)}else sel();return}
+if(act==='create-room'){go('setup');return}
+if(act==='save-cfg'){let cfg=parseInvite($('#cfgInput').value);if(!cfg){notify('firebaseConfigを貼り付けるか、招待コードを入れてね。');return}try{localStorage.setItem('fbCfg',JSON.stringify(cfg))}catch{}notify('Firebaseに接続します…');setTimeout(()=>location.reload(),600);return}if(act==='copy-rules'){let i=$('#rulesText'),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(RULES_TEXT).then(()=>notify('ルールをコピーしたよ。'),sel)}else sel();return}if(act==='install-app'){if(installEv){installEv.prompt();installEv=null;let b=$('#installBtn');if(b)b.hidden=true}return}if(act==='add-friend'){addFriend($('#friendInput').value).then(ok=>{let i=$('#friendInput');if(ok&&i)i.value=''});return}if(act==='copy-link'||act==='copy-mycode'){let my=act==='copy-mycode',i=$(my?'#myCode':'#fixedLink'),t=my?fmtCode(account&&account.code):inviteLink(),sel=()=>{i.select();notify('選択したよ。コピーしてね。')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>notify('コピーしたよ。'),sel)}else sel();return}if(act==='go-chat'){go('chat');return}if(act==='send-msg'){sendMsg();return}
 if(act==='create-group'){let name=$('#groupName').value.trim();if(!guardWrite())return;if(!name)return notify('グループ名を入れてね。');let sel=[...document.querySelectorAll('[data-gm]:checked')].map(x=>x.dataset.gm);shareWrite(()=>db.collection('groups').add({name:name.slice(0,40),members:[uid,...sel],by:uid,ts:Date.now()}));$('#groupName').value='';document.querySelectorAll('[data-gm]').forEach(x=>x.checked=false);notify('グループを作ったよ。');return}
 if(act==='diary-write'){diaryMode='write';render();return}if(act==='diary-book'){diaryMode='book';render();return}if(act==='save-diary'||act==='save-diary-book'){let text=$('#diaryText').value.trim();if(!text)return notify('日記を書いてね。');let a=read('myDiaries');a.push({date:$('#diaryDate')?.value||today(),title:$('#diaryTitle')?.value.trim()||'',text});write('myDiaries',a);render();return}
 if(act==='save-memo'){let title=$('#memoTitle').value.trim(),text=$('#memoText').value.trim();if(!title&&!text)return notify('メモを書いてね。');let a=read('myMemos');a.push({title,text});write('myMemos',a);render();return}

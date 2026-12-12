@@ -1,4 +1,4 @@
-name = "my-app-shared"
+name = "my-app-standalone"
 main = "worker/index.js"
 compatibility_date = "2025-01-01"
 
@@ -13,4 +13,4 @@ class_name = "Room"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["Room"]
+new_sqlite_classes = ["Room"]

@@ -19,7 +19,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/health") return json({ ok: true });
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/")) {
+      const response = await env.ASSETS.fetch(request);
+      const headers = new Headers(response.headers);
+      if (url.pathname === "/" || url.pathname === "/index.html" || headers.get("content-type")?.includes("text/html")) {
+        headers.set("cache-control", "no-store, max-age=0");
+      }
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
     if (request.method === "OPTIONS") return json({}, 204);
 
     const parts = url.pathname.slice("/api/".length).split("/").filter(Boolean);

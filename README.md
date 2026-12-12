@@ -19,6 +19,8 @@ This deploys the server under your Cloudflare account. You need to approve the f
 4. Approve Cloudflare's login and deployment prompts. Cloudflare prints an address ending in `.workers.dev`. Open that address to use the app.
 5. In the app, choose **Settings → 最初に設定する人はこちら → 共有ルームを作る**, then send the invite link to friends in LINE.
 
+To join a different group later, open **Settings → 共有グループを切り替える** and enter its invite code. Leaving only disconnects this device; it does not delete the old group's data or invite code.
+
 The deployment includes the website and its storage server. Do not use the GitHub Pages address for sharing; it is only a static copy and cannot store the room data. Updating `main` on GitHub does not automatically update the Worker unless you connect GitHub Builds in Cloudflare; otherwise repeat `npm run deploy` after downloading the newest files.
 
 [Download the complete app ZIP](https://github.com/tatsukifuuki-netizen/my-app-standalone/raw/refs/heads/main/my-app-standalone.zip)

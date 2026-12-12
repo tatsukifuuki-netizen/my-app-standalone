@@ -50,7 +50,7 @@ function regStatusHTML(){if(!account)return'';if(shareState!=='ready')return'共
 async function lookupCode(c){if(codes[c])return codes[c];try{let s=await db.collection('members').get();s.docs.forEach(x=>{let d=x.data();if(d&&d.uid&&d.nick){nicks[d.uid]=d.nick;if(d.code)codes[d.code]=d.uid}})}catch{}return codes[c]||''}
 async function makeFriend(id){let p=[safeId(uid),safeId(id)].sort();try{await db.doc('friends/f_'+p.join('_')).set({a:uid,b:id,ts:Date.now()});friendIds.add(id);notify(nameOf(id)+'と友だちになったよ。');refreshShared();return true}catch{notify('友だち追加を保存できませんでした。編集できる権限が必要かもしれません。');return false}}
 function processPending(){let a=read('pendingFriends');if(!a.length||!db||!account)return;let left=[],found=[];a.forEach(c=>{let id=codes[c];if(id&&id!==uid){if(!friendIds.has(id))found.push(id)}else if(!id)left.push(c)});write('pendingFriends',left);found.forEach(id=>makeFriend(id))}
-async function addFriend(raw){let c=normCode(raw);if(c.length!==8){notify('友だちのコード（8文字）を入れてね。');return false}if(!db||shareState!=='ready'){notify('まだ共有につながっていません。セットアップと通信を確認してね。');return false}if(!account){notify('先にアカウントを作ってね。');return false}if(!membersLoaded){notify('読み込み中です。少し待ってね。');return false}let id=await lookupCode(c);if(!id){let a=read('pendingFriends');if(!a.includes(c)&&a.length<10){a.push(c);write('pendingFriends',a)}notify('まだ見つかりません。相手がアプリを開くと自動で友だちになるよ。コードも確認してね。');return false}if(id===uid){notify('それはあなたのコードだよ。');return false}if(friendIds.has(id)){notify('もう友だちだよ。');return false}return makeFriend(id)}
+async function addFriend(raw){let c=normCode(raw);if(c.length!==8){notify('友だちのコード（8文字）を入れてね。');return false}if(!db||shareState!=='ready'){notify('まだ共有につながっていません。セットアップと通信を確認してね。');return false}if(!account){notify('先にアカウントを作ってね。');return false}if(!membersLoaded){notify('読み込み中です。少し待ってね。');return false}let id=await lookupCode(c);if(!id){let a=read('pendingFriends');if(!a.includes(c)&&a.length<10){a.push(c);write('pendingFriends',a)}notify('友だちコードは同じ共有ルーム内で使います。先に相手と同じ招待コードで接続して、もう一度試してね。');return false}if(id===uid){notify('それはあなたのコードだよ。');return false}if(friendIds.has(id)){notify('もう友だちだよ。');return false}return makeFriend(id)}
 function nickFormHTML(){return `<div class="panel"><b>はじめに：アカウントを作ろう</b><p class="notice">ニックネームを決めると、あなた専用のコードができます。共有につながっていなくても作れます。</p><label>ニックネーム</label><input class="field" id="nickInput" maxlength="20" placeholder="例：はなこ"><button class="primary" data-action="save-nick">アカウントを作る</button></div>`}
 function notify(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 async function shareWrite(fn){try{await fn()}catch(e){notify(e&&(e.code==='invalid_argument'||e.code==='permission-denied')?'書き込む権限がありません。管理者に権限を変えてもらってね。':'保存できませんでした。もう一度試してね。')}}
@@ -418,8 +418,8 @@ async function initShared(){
 const FIREBASE_CONFIG=null;
 const FB_VER='10.12.5';
 function loadCfg(){
- try{let m=(location.hash||'').match(/#room=MY-([A-Z2-9]{24})/);if(m){fbCfg=m[1];localStorage.setItem('cloudRoomId',fbCfg);history.replaceState(null,'',location.pathname+location.search)}}catch{}
- try{fbCfg=localStorage.getItem('cloudRoomId')||fbCfg}catch{}
+ try{let value=new URLSearchParams((location.hash||'').slice(1)).get('room'),room=parseInvite(value);if(room){fbCfg=room;localStorage.setItem('cloudRoomId',room);history.replaceState(null,'',location.pathname+location.search)}}catch{}
+ try{fbCfg=parseInvite(localStorage.getItem('cloudRoomId'))||fbCfg}catch{}
  return fbCfg||'';
 }
 function parseCfg(text){
@@ -427,11 +427,13 @@ function parseCfg(text){
  return o.apiKey&&o.projectId?o:null;
 }
 function parseInvite(t){
- let m=String(t||'').trim().toUpperCase().replace(/[\s-]/g,'').match(/^MY([A-Z2-9]{24})$/);
- return m?m[1]:'';
+ let code=String(t||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length===28&&code.startsWith('MYMY'))code=code.slice(4);
+ else if(code.length===26&&code.startsWith('MY'))code=code.slice(2);
+ return /^[A-Z2-9]{24}$/.test(code)?code:'';
 }
 function inviteCode(){return fbCfg?'MY-'+fbCfg:''}
-function inviteLink(){if(!fbCfg||!/^https?:/.test(location.protocol))return'';return location.origin+location.pathname+'#room='+inviteCode()}
+function inviteLink(){if(!fbCfg||!/^https?:/.test(location.protocol))return'';return location.origin+location.pathname+'#room='+encodeURIComponent(inviteCode())}
 const CLOUD_API='/api';
 function makeCloudDb(room){
  const base=`${location.origin}${CLOUD_API}/${room}`;
@@ -478,7 +480,7 @@ async function initShared(){
  let timer=setTimeout(()=>{if(shareState==='connecting'){shareState='off';rerenderIfShared()}},20000);
  try{
   let room=loadCfg();if(!room){clearTimeout(timer);shareState='setup';render();return}
-  fbCfg='MY-'+room;
+  fbCfg=room;
   const health=await fetch(`${location.origin}${CLOUD_API}/health`);
   if(!health.ok)throw new Error('Cloudflare sharing endpoint is unavailable.');
   try{uid=localStorage.getItem('myAppUid')||''}catch{}

@@ -1,24 +1,30 @@
 # MY APP
 
-A Japanese daily-utility app with real-time shared calendar events, shopping lists, and chat. Shared data is stored in Firebase Cloud Firestore, so it remains available when the person who added it closes the app.
+The app's shared calendar, shopping list, and chat use a Cloudflare Worker and Durable Objects. The server keeps data after everyone closes the app and delivers chat updates over WebSockets. Users you invite do not need Firebase or their own server setup.
 
-## First-time setup
+## Set up the free server once
 
-1. Open the app and go to **Settings → 最初に設定する人はこちら**.
-2. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/) and add a web app.
-3. Enable **Authentication → Sign-in method → Anonymous**.
-4. Create **Cloud Firestore** in production mode. In the **Rules** tab, paste the rules shown in the app and publish them.
-5. In Authentication settings, add `tatsukifuuki-netizen.github.io` to **Authorized domains**.
-6. Paste the web app's `firebaseConfig` into the app's setup page and connect.
-7. In Settings, choose **LINEなどで招待** and send the link. Friends can join by opening it.
+This deploys the server under your Cloudflare account. You need to approve the first deployment; after that, people only open the app link.
 
-The Firebase web configuration is included in the invite link; it is not a private key. Firestore rules control access. Firebase has free usage limits; charges may apply if usage exceeds the free tier.
+1. Make a free account at [Cloudflare](https://dash.cloudflare.com/sign-up).
+2. Install Node.js on your computer, then download this repository as a ZIP and extract it.
+3. Open a terminal in the extracted folder and run:
 
-Personal notes, diary, and private lists remain stored only in the current browser. Shared data created in the previous P2P-only version is not automatically transferred to Firebase.
+   ```sh
+   npx wrangler login
+   npm install
+   npm run deploy
+   ```
 
-## Download and host
+4. Approve Cloudflare's login and deployment prompts. Cloudflare prints an address ending in `.workers.dev`. Open that address to use the app.
+5. In the app, choose **Settings → 最初に設定する人はこちら → 共有ルームを作る**, then send the invite link to friends in LINE.
 
-Download `my-app-standalone.zip`, extract it, and upload `index.html` plus `my-app-standalone.html` to a static HTTPS host such as GitHub Pages. For GitHub Pages, open repository **Settings → Pages**, choose branch `main` and folder `/(root)`, then save. Firebase loads from Google's CDN, so no additional JavaScript bundle is required.
+The deployment includes the website and its storage server. Do not use the GitHub Pages address for sharing; it is only a static copy and cannot store the room data. Updating `main` on GitHub does not automatically update the Worker unless you connect GitHub Builds in Cloudflare; otherwise repeat `npm run deploy` after downloading the newest files.
 
-- [Download app bundle (ZIP)](https://github.com/tatsukifuuki-netizen/my-app-standalone/raw/refs/heads/main/my-app-standalone.zip)
-- [Open the repository](https://github.com/tatsukifuuki-netizen/my-app-standalone)
+[Download the complete app ZIP](https://github.com/tatsukifuuki-netizen/my-app-standalone/raw/refs/heads/main/my-app-standalone.zip)
+
+## Important
+
+Cloudflare provides a free usage allowance, not unlimited hosting. Charges or service limits may apply if usage exceeds the free allowance. Anyone with the room invite link can read and change that room's shared data, so only send it to people you trust. Role labels in the app do not enforce server-side access restrictions. Personal notes and diaries remain in the current browser.
+
+The previous Firebase/P2P room data is not automatically transferred.
